@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "devices",
+      "scope": "一般全裝置心理探索與處方圖卡工具",
+      "reason": "手機直橫向觸控作答與桌機鍵盤滑鼠皆為核心情境",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "name": "完成 14 題七大休息量表、檢視處方結果與下載圖卡",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              1024,
+              1366
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "單手拇指可完成 14 題、檢視七格刻度與 2 項優先處方並切換百科",
+          "fallback": "保留可讀處方內容與複製分享",
+          "reason": "行動直向作答與分享圖卡為主力場景"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向無裁切可完成作答與閱讀結果",
+          "fallback": "維持捲動可讀與可用按鈕",
+          "reason": "旋轉後仍可完成操作"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "桌機雙欄一屏顯示、支援滑鼠與數字鍵 1–5 作答及下載 1080×1350 PNG",
+          "fallback": "保留可讀處方內容及可用操作",
+          "reason": "桌面與分割視窗瀏覽與下載圖卡"
+        }
+      ]
+    }
+  ]
+}

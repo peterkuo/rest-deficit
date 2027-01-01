@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Rest Prescription — discover which of the 7 types of rest you need most this week with a 14-item check and a downloadable warm-paper prescription card.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rest Prescription · 休息體質處方">
+  <meta property="og:description" content="Slept 8 hours yet still tired? Map your 7 rest deficits in 2 minutes and get a gentle weekly rest prescription.">
+  <title>休息體質處方 · Rest Prescription</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./quiz-data.js"></script>
+  <script defer src="./card-canvas.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.2"/>
+            <path d="M7.5 8.5h5.2"/>
+            <path d="M7.5 11.2h8.6"/>
+            <path d="M7.5 13.9h7.2"/>
+            <path d="M7.5 16.6h4.2"/>
+          </svg>
+        </span>
+        <strong id="brandTitle" class="brand-title">休息體質處方</strong>
+        <span class="brand-by" dir="ltr">by TaiOne</span>
+        <small id="version" class="version-tag" dir="ltr"></small>
+      </div>
+      <div class="header-actions">
+        <button id="share" class="icon-pill-btn" type="button" aria-label="Share">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5v11"/>
+            <path d="m7.8 7.6 4.2-4.1 4.2 4.1"/>
+            <path d="M5.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-4"/>
+          </svg>
+          <span class="share-label" data-text="share">Share</span>
+        </button>
+        <button id="help" class="icon-btn" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <!-- View 1: Home -->
+    <section id="viewHome" class="view-home" aria-labelledby="homeHeadline">
+      <div class="home-intro">
+        <span id="homePill" class="pill-tag">七大休息模型 · 14 題 · 約 2 分鐘</span>
+        <h1 id="homeHeadline" class="home-headline">明明睡滿 8 小時，為什麼還是覺得累？</h1>
+        <p id="homeLead" class="home-lead"></p>
+        <div class="home-cta-row">
+          <button id="startBtn" class="btn-primary" type="button">開始檢測休息體質</button>
+          <button id="resumeBtn" class="btn-secondary" type="button" hidden></button>
+          <button id="viewLastBtn" class="btn-secondary" type="button" hidden></button>
+        </div>
+      </div>
+
+      <aside class="paper-card preview-card" aria-labelledby="previewTitle">
+        <div class="preview-head">
+          <span id="previewEyebrow" class="eyebrow">處方籤預覽 · 真實範例</span>
+          <button id="previewDemoBtn" class="btn-ghost-sm" type="button">先看範例處方</button>
+        </div>
+        <h2 id="previewTitle" class="preview-title">本週優先補充：感官休息 · 心理休息</h2>
+        <div id="previewGaugeWrap" class="svg-wrap"></div>
+        <p id="previewHint" class="preview-hint"></p>
+      </aside>
+    </section>
+
+    <!-- View 2: 14-Item Intuitive Quiz -->
+    <section id="viewQuiz" class="view-quiz" aria-labelledby="quizQuestion" hidden>
+      <aside class="paper-card quiz-side">
+        <div class="quiz-side-top">
+          <span id="quizEyebrow" class="pill-tag">直覺作答</span>
+          <output id="quizProgressNum" class="progress-num" dir="ltr">01 / 14</output>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1" id="quizProgressBar">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="quizSideTitle" class="quiz-side-title"></p>
+        <p id="quizSideHint" class="quiz-side-hint"></p>
+        <div class="quiz-side-nav">
+          <button id="prevBtn" class="btn-secondary" type="button">上一題</button>
+          <button id="quizHomeBtn" class="btn-ghost" type="button">回首頁</button>
+        </div>
+      </aside>
+
+      <div class="paper-card quiz-main">
+        <div class="quiz-mobile-bar">
+          <span id="quizMobileProgress" class="progress-num-sm" dir="ltr">第 1 / 14 題</span>
+          <div class="progress-track-sm"><div id="quizMobileFill" class="progress-fill"></div></div>
+        </div>
+        <h2 id="quizQuestion" class="quiz-question"></h2>
+        <div id="quizOptions" class="quiz-options" role="radiogroup" aria-labelledby="quizQuestion"></div>
+        <div class="quiz-mobile-nav">
+          <button id="mobilePrevBtn" class="btn-secondary" type="button">上一題</button>
+          <button id="mobileHomeBtn" class="btn-ghost" type="button">回首頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Result Prescription -->
+    <section id="viewResult" class="view-result" aria-labelledby="resultTitle" hidden>
+      <div id="demoBanner" class="demo-banner" hidden>
+        <span id="demoBannerText"></span>
+        <button id="startOwnBtn" class="btn-primary-sm" type="button"></button>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-col-left">
+          <div class="paper-card result-summary-card">
+            <div class="result-header-row">
+              <div>
+                <span id="resultEyebrow" class="eyebrow">REST PRESCRIPTION</span>
+                <h1 id="resultTitle" class="result-title">休息體質處方籤</h1>
+              </div>
+              <div class="overall-box">
+                <span id="overallLabel" class="overall-label">綜合缺口指數</span>
+                <output id="overallScore" class="overall-score" dir="ltr">0%</output>
+              </div>
+            </div>
+            <p id="resultVerdict" class="result-verdict"></p>
+
+            <div class="gauge-block">
+              <div class="gauge-head">
+                <h2 id="gaugeTitle" class="section-label">七格能量缺口刻度</h2>
+                <span id="gaugeHint" class="gauge-hint"></span>
+              </div>
+              <div id="resultGaugeWrap" class="svg-wrap"></div>
+            </div>
+
+            <div class="result-actions">
+              <button id="downloadCardBtn" class="btn-primary" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.5v11.5"/>
+                  <path d="m7.5 11 4.5 4.5 4.5-4.5"/>
+                  <path d="M4.5 19.5h15"/>
+                </svg>
+                <span id="downloadCardLabel">下載處方籤圖卡 (PNG)</span>
+              </button>
+              <button id="resultShareBtn" class="btn-secondary" type="button">分享處方摘要</button>
+              <button id="retakeBtn" class="btn-ghost" type="button">重新檢測</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-col-right">
+          <div class="paper-card priority-section">
+            <h2 id="topTwoTitle" class="section-heading">本週最該先補的 2 種休息</h2>
+            <p id="balancedLead" class="balanced-lead" hidden></p>
+            <div id="priorityCards" class="priority-cards"></div>
+          </div>
+
+          <div class="paper-card atlas-section" id="atlasSection">
+            <div class="atlas-head">
+              <h2 id="atlasTitle" class="section-heading">七種休息百科</h2>
+              <span id="atlasSub" class="atlas-sub"></span>
+            </div>
+            <div id="atlasChips" class="atlas-chips" role="tablist"></div>
+            <article id="atlasDetail" class="atlas-detail" role="tabpanel"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="disclaimerNote" class="site-disclaimer"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="rest-deficit.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=rest-deficit&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026–2027 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>

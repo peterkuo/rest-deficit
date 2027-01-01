@@ -1,0 +1,3498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Rest Prescription — discover which of the 7 types of rest you need most this week with a 14-item check and a downloadable warm-paper prescription card.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rest Prescription · 休息體質處方">
+  <meta property="og:description" content="Slept 8 hours yet still tired? Map your 7 rest deficits in 2 minutes and get a gentle weekly rest prescription.">
+  <title>休息體質處方 · Rest Prescription</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f8f6ef;
+  --surface: #fffef9;
+  --surface-soft: #f1eee4;
+  --ink: #1e322c;
+  --muted: #566861;
+  --accent: #2d5a4c;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5eeea;
+  --warm: #b86b4b;
+  --warm-ink: #8f472a;
+  --warm-soft: #f6eae3;
+  --sage: #6a8b7a;
+  --line: #e3dfd3;
+  --line-strong: #cfc9b8;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --tap-min: 44px;
+  --top-gap: 24px;
+  font: 100%/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Hiragino Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141c19;
+    --surface: #1c2622;
+    --surface-soft: #25332e;
+    --ink: #eceae0;
+    --muted: #a6b4ad;
+    --accent: #7fb09b;
+    --accent-ink: #101a16;
+    --accent-soft: #22352e;
+    --warm: #d88b6a;
+    --warm-ink: #f3b59a;
+    --warm-soft: #36251e;
+    --sage: #7ea390;
+    --line: #2e3d37;
+    --line-strong: #3e5149;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+#update[hidden] { display: none; }
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(18px, 3svh, 36px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 10px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 14px; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  width: min(100%, 72rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Header: single row <= 56px on mobile */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-by {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  user-select: text;
+}
+
+.version-tag {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* Buttons & Interactive Controls (min-height >= 44px) */
+button, select, #offline {
+  font: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--ink);
+  padding: 8px 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn {
+  width: 44px;
+  padding: 0;
+  font-weight: 700;
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.icon-pill-btn {
+  padding: 0 14px;
+  border-color: var(--line);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn-primary, .btn-primary-sm {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.btn-primary:hover:not(:disabled), .btn-primary-sm:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: transparent;
+}
+
+.btn-primary {
+  padding: 11px 20px;
+  min-height: 48px;
+}
+
+.btn-primary-sm {
+  padding: 8px 14px;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  font-weight: 500;
+  min-height: 48px;
+  padding: 10px 18px;
+}
+
+.btn-ghost, .btn-ghost-sm {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.btn-ghost:hover:not(:disabled), .btn-ghost-sm:hover:not(:disabled) {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.btn-ghost-sm {
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+/* Shared Surface & Pills */
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-width: 0;
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pill-tag.warm {
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* View 1: Home (Desktop 2-column single-screen) */
+.view-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+  padding-block: 6px;
+}
+
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.home-headline {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.home-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.preview-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* SVG Gauge */
+.svg-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gauge-row-hit {
+  cursor: pointer;
+}
+
+.gauge-row-hit:hover .gauge-row-bg,
+.gauge-row-hit:focus-visible .gauge-row-bg {
+  fill: var(--surface-soft);
+}
+
+.gauge-row-hit.is-active .gauge-row-bg {
+  fill: var(--accent-soft);
+}
+
+/* View 2: Quiz */
+.view-quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.quiz-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quiz-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.progress-num, .progress-num-sm, .overall-score, .priority-score, .opt-key {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-num {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.progress-track, .progress-track-sm {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 7%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.24s ease;
+}
+
+.quiz-side-title {
+  margin: 4px 0 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quiz-side-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.quiz-side-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.quiz-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity 0.18s ease;
+}
+
+.quiz-main.is-transitioning {
+  opacity: 0.55;
+}
+
+.quiz-mobile-bar {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-num-sm {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 3.1em;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.opt-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  background: var(--surface-soft);
+  border: 1.5px solid transparent;
+  border-radius: 13px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+}
+
+.opt-btn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.opt-btn.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.opt-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.opt-btn.is-selected .opt-key {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.opt-text-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.opt-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.opt-note {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.quiz-mobile-nav {
+  display: none;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* View 3: Result Prescription */
+.view-result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+  font-size: 0.9rem;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.result-col-left, .result-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.result-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-title {
+  margin: 4px 0 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.overall-box {
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+.overall-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.overall-score {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--warm);
+}
+
+.overall-score.is-calm {
+  color: var(--accent);
+}
+
+.result-verdict {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.gauge-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gauge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-label, .section-heading {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gauge-hint, .atlas-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.result-actions .btn-primary {
+  flex: 1 1 auto;
+  min-width: min(100%, 13rem);
+}
+
+/* Top 2 Priority Cards */
+.priority-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.balanced-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.priority-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.priority-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.priority-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.priority-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.priority-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.priority-en {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.priority-score {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--warm);
+}
+
+.priority-insight {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.action-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.action-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.action-list li::marker {
+  color: var(--accent);
+}
+
+/* 7-Type Rest Atlas */
+.atlas-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atlas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atlas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atlas-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.atlas-chip[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.atlas-detail {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atlas-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.atlas-detail-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.atlas-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.89rem;
+}
+
+.atlas-dl dt {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.atlas-dl dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Single Subtle Disclaimer */
+.site-disclaimer {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Help Dialog & Kit Components */
+dialog {
+  color: var(--ink);
+  width: min(92vw, 28rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #141c1973; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+dialog h2 { margin: 0; font-size: 1.15rem; }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 0.98rem; }
+dialog p { margin-top: 0.25rem; font-size: 0.92rem; line-height: 1.55; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.9rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; background: var(--surface-soft); border: 1px solid var(--line); }
+#offline { display: flex; margin-top: 1rem; text-align: center; text-decoration: none; border: 1px solid var(--line); }
+#update { width: 100%; margin-top: 0.9rem; border: 1px solid var(--line); }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; color: var(--muted); }
+
+dialog footer { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.9rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--surface-soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 24rem);
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+/* Responsive: Mobile & Narrow Viewports */
+@media (max-width: 860px) {
+  .view-home, .view-quiz, .result-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .quiz-side {
+    display: none;
+  }
+  .quiz-mobile-bar, .quiz-mobile-nav {
+    display: flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell { gap: 14px; }
+  .paper-card { padding: 16px; }
+  .brand-title { font-size: 0.96rem; }
+  .brand-by { font-size: 0.72rem; }
+  .version-tag { display: none; }
+  .share-label { display: none; }
+  .icon-pill-btn { width: 44px; padding: 0; }
+  .home-headline { font-size: 1.56rem; }
+  .home-cta-row { flex-direction: column; }
+  .home-cta-row button { width: 100%; }
+  .result-actions { flex-direction: column; }
+  .result-actions button, .result-actions .btn-primary { width: 100%; flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.2"/>
+            <path d="M7.5 8.5h5.2"/>
+            <path d="M7.5 11.2h8.6"/>
+            <path d="M7.5 13.9h7.2"/>
+            <path d="M7.5 16.6h4.2"/>
+          </svg>
+        </span>
+        <strong id="brandTitle" class="brand-title">休息體質處方</strong>
+        <span class="brand-by" dir="ltr">by TaiOne</span>
+        <small id="version" class="version-tag" dir="ltr"></small>
+      </div>
+      <div class="header-actions">
+        <button id="share" class="icon-pill-btn" type="button" aria-label="Share">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5v11"/>
+            <path d="m7.8 7.6 4.2-4.1 4.2 4.1"/>
+            <path d="M5.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-4"/>
+          </svg>
+          <span class="share-label" data-text="share">Share</span>
+        </button>
+        <button id="help" class="icon-btn" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <!-- View 1: Home -->
+    <section id="viewHome" class="view-home" aria-labelledby="homeHeadline">
+      <div class="home-intro">
+        <span id="homePill" class="pill-tag">七大休息模型 · 14 題 · 約 2 分鐘</span>
+        <h1 id="homeHeadline" class="home-headline">明明睡滿 8 小時，為什麼還是覺得累？</h1>
+        <p id="homeLead" class="home-lead"></p>
+        <div class="home-cta-row">
+          <button id="startBtn" class="btn-primary" type="button">開始檢測休息體質</button>
+          <button id="resumeBtn" class="btn-secondary" type="button" hidden></button>
+          <button id="viewLastBtn" class="btn-secondary" type="button" hidden></button>
+        </div>
+      </div>
+
+      <aside class="paper-card preview-card" aria-labelledby="previewTitle">
+        <div class="preview-head">
+          <span id="previewEyebrow" class="eyebrow">處方籤預覽 · 真實範例</span>
+          <button id="previewDemoBtn" class="btn-ghost-sm" type="button">先看範例處方</button>
+        </div>
+        <h2 id="previewTitle" class="preview-title">本週優先補充：感官休息 · 心理休息</h2>
+        <div id="previewGaugeWrap" class="svg-wrap"></div>
+        <p id="previewHint" class="preview-hint"></p>
+      </aside>
+    </section>
+
+    <!-- View 2: 14-Item Intuitive Quiz -->
+    <section id="viewQuiz" class="view-quiz" aria-labelledby="quizQuestion" hidden>
+      <aside class="paper-card quiz-side">
+        <div class="quiz-side-top">
+          <span id="quizEyebrow" class="pill-tag">直覺作答</span>
+          <output id="quizProgressNum" class="progress-num" dir="ltr">01 / 14</output>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1" id="quizProgressBar">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="quizSideTitle" class="quiz-side-title"></p>
+        <p id="quizSideHint" class="quiz-side-hint"></p>
+        <div class="quiz-side-nav">
+          <button id="prevBtn" class="btn-secondary" type="button">上一題</button>
+          <button id="quizHomeBtn" class="btn-ghost" type="button">回首頁</button>
+        </div>
+      </aside>
+
+      <div class="paper-card quiz-main">
+        <div class="quiz-mobile-bar">
+          <span id="quizMobileProgress" class="progress-num-sm" dir="ltr">第 1 / 14 題</span>
+          <div class="progress-track-sm"><div id="quizMobileFill" class="progress-fill"></div></div>
+        </div>
+        <h2 id="quizQuestion" class="quiz-question"></h2>
+        <div id="quizOptions" class="quiz-options" role="radiogroup" aria-labelledby="quizQuestion"></div>
+        <div class="quiz-mobile-nav">
+          <button id="mobilePrevBtn" class="btn-secondary" type="button">上一題</button>
+          <button id="mobileHomeBtn" class="btn-ghost" type="button">回首頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Result Prescription -->
+    <section id="viewResult" class="view-result" aria-labelledby="resultTitle" hidden>
+      <div id="demoBanner" class="demo-banner" hidden>
+        <span id="demoBannerText"></span>
+        <button id="startOwnBtn" class="btn-primary-sm" type="button"></button>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-col-left">
+          <div class="paper-card result-summary-card">
+            <div class="result-header-row">
+              <div>
+                <span id="resultEyebrow" class="eyebrow">REST PRESCRIPTION</span>
+                <h1 id="resultTitle" class="result-title">休息體質處方籤</h1>
+              </div>
+              <div class="overall-box">
+                <span id="overallLabel" class="overall-label">綜合缺口指數</span>
+                <output id="overallScore" class="overall-score" dir="ltr">0%</output>
+              </div>
+            </div>
+            <p id="resultVerdict" class="result-verdict"></p>
+
+            <div class="gauge-block">
+              <div class="gauge-head">
+                <h2 id="gaugeTitle" class="section-label">七格能量缺口刻度</h2>
+                <span id="gaugeHint" class="gauge-hint"></span>
+              </div>
+              <div id="resultGaugeWrap" class="svg-wrap"></div>
+            </div>
+
+            <div class="result-actions">
+              <button id="downloadCardBtn" class="btn-primary" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.5v11.5"/>
+                  <path d="m7.5 11 4.5 4.5 4.5-4.5"/>
+                  <path d="M4.5 19.5h15"/>
+                </svg>
+                <span id="downloadCardLabel">下載處方籤圖卡 (PNG)</span>
+              </button>
+              <button id="resultShareBtn" class="btn-secondary" type="button">分享處方摘要</button>
+              <button id="retakeBtn" class="btn-ghost" type="button">重新檢測</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-col-right">
+          <div class="paper-card priority-section">
+            <h2 id="topTwoTitle" class="section-heading">本週最該先補的 2 種休息</h2>
+            <p id="balancedLead" class="balanced-lead" hidden></p>
+            <div id="priorityCards" class="priority-cards"></div>
+          </div>
+
+          <div class="paper-card atlas-section" id="atlasSection">
+            <div class="atlas-head">
+              <h2 id="atlasTitle" class="section-heading">七種休息百科</h2>
+              <span id="atlasSub" class="atlas-sub"></span>
+            </div>
+            <div id="atlasChips" class="atlas-chips" role="tablist"></div>
+            <article id="atlasDetail" class="atlas-detail" role="tabpanel"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="disclaimerNote" class="site-disclaimer"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=rest-deficit&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026–2027 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026–2027 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗",
+    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "share": "分享",
+    "shareCopied": "已複製連結。",
+    "shareFailed": "無法分享或複製連結。",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿",
+    "moreApps": "查看 TaiOne 的其他应用 ↗",
+    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
+    "share": "分享",
+    "shareCopied": "已复制链接。",
+    "shareFailed": "无法分享或复制链接。",
+    "clear": "清除",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。"
+  },
+  "ja": {
+    "name": "日本語",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト",
+    "moreApps": "TaiOne の他のアプリを見る ↗",
+    "moreAppsAria": "TaiOne の他のアプリを見る（新しいタブで開きます）",
+    "share": "共有",
+    "shareCopied": "リンクをコピーしました。",
+    "shareFailed": "リンクを共有またはコピーできませんでした。",
+    "clear": "クリア",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+  },
+  "ko": {
+    "name": "한국어",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "moreApps": "TaiOne의 다른 앱 보기 ↗",
+    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
+    "share": "공유",
+    "shareCopied": "링크를 복사했습니다.",
+    "shareFailed": "링크를 공유하거나 복사할 수 없습니다.",
+    "clear": "초기화",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+  },
+  "es": {
+    "name": "Español",
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea",
+    "moreApps": "Más apps de TaiOne ↗",
+    "moreAppsAria": "Más apps de TaiOne (se abre en una nueva pestaña)",
+    "share": "Compartir",
+    "shareCopied": "Enlace copiado.",
+    "shareFailed": "No se pudo compartir ni copiar el enlace.",
+    "clear": "Borrar",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+  },
+  "pt": {
+    "name": "Português",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia",
+    "moreApps": "Mais apps de TaiOne ↗",
+    "moreAppsAria": "Mais apps de TaiOne (abre em uma nova aba)",
+    "share": "Compartilhar",
+    "shareCopied": "Link copiado.",
+    "shareFailed": "Não foi possível compartilhar ou copiar o link.",
+    "clear": "Limpar",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+  },
+  "fr": {
+    "name": "Français",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée",
+    "moreApps": "Plus d’apps de TaiOne ↗",
+    "moreAppsAria": "Plus d’apps de TaiOne (s’ouvre dans un nouvel onglet)",
+    "share": "Partager",
+    "shareCopied": "Lien copié.",
+    "shareFailed": "Impossible de partager ou de copier le lien.",
+    "clear": "Effacer",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+  },
+  "de": {
+    "name": "Deutsch",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch",
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "moreAppsAria": "Weitere Apps von TaiOne (öffnet in einem neuen Tab)",
+    "share": "Teilen",
+    "shareCopied": "Link kopiert.",
+    "shareFailed": "Link konnte nicht geteilt oder kopiert werden.",
+    "clear": "Löschen",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+  },
+  "it": {
+    "name": "Italiano",
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea",
+    "moreApps": "Altre app di TaiOne ↗",
+    "moreAppsAria": "Altre app di TaiOne (si apre in una nuova scheda)",
+    "share": "Condividi",
+    "shareCopied": "Link copiato.",
+    "shareFailed": "Impossibile condividere o copiare il link.",
+    "clear": "Azzera",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+  },
+  "ru": {
+    "name": "Русский",
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Нет доступных предыдущих версий.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "language": "Язык",
+    "auto": "Автоматически",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн",
+    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
+    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
+    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
+    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "feedback": "Сообщить о проблеме / идея / пожелание",
+    "moreApps": "Другие приложения TaiOne ↗",
+    "moreAppsAria": "Другие приложения TaiOne (откроется в новой вкладке)",
+    "share": "Поделиться",
+    "shareCopied": "Ссылка скопирована.",
+    "shareFailed": "Не удалось поделиться или скопировать ссылку.",
+    "clear": "Сброс",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас последняя версия.",
+    "updated": "Новая версия будет доступна при следующем запуске.",
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+  },
+  "tr": {
+    "name": "Türkçe",
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir",
+    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
+    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
+    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
+    "moreApps": "TaiOne’un diğer uygulamaları ↗",
+    "moreAppsAria": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
+    "share": "Paylaş",
+    "shareCopied": "Bağlantı kopyalandı.",
+    "shareFailed": "Bağlantı paylaşılamadı veya kopyalanamadı.",
+    "clear": "Sıfırla",
+    "checkUpdate": "Güncellemeleri denetle ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Sürüm güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+  },
+  "ar": {
+    "name": "العربية",
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "المساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
+    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
+    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
+    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
+    "moreApps": "المزيد من تطبيقات TaiOne ↗",
+    "moreAppsAria": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)",
+    "share": "مشاركة",
+    "shareCopied": "تم نسخ الرابط.",
+    "shareFailed": "تعذّرت مشاركة الرابط أو نسخه.",
+    "clear": "مسح",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقّق…",
+    "latest": "لديك أحدث إصدار.",
+    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "मौजूदा संस्करण",
+    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
+    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
+    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
+    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
+    "moreApps": "TaiOne के अन्य ऐप ↗",
+    "moreAppsAria": "TaiOne के अन्य ऐप (नए टैब में खुलेगा)",
+    "share": "शेयर करें",
+    "shareCopied": "लिंक कॉपी किया गया।",
+    "shareFailed": "लिंक शेयर या कॉपी नहीं किया जा सका।",
+    "clear": "रीसेट",
+    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
+    "checking": "जाँच जारी है…",
+    "latest": "आपके पास नवीनतम संस्करण है।",
+    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "pastTitle": "সংস্করণের ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখুন",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
+    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
+    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
+    "moreAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাবে খুলবে)",
+    "share": "শেয়ার করুন",
+    "shareCopied": "লিঙ্ক কপি হয়েছে।",
+    "shareFailed": "লিঙ্ক শেয়ার বা কপি করা যায়নি।",
+    "clear": "মুছুন",
+    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
+    "checking": "যাচাই চলছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi",
+    "moreApps": "Aplikasi TaiOne lainnya ↗",
+    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
+    "share": "Bagikan",
+    "shareCopied": "Tautan disalin.",
+    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
+    "clear": "Hapus",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
+    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
+    "moreApps": "Ứng dụng khác của TaiOne ↗",
+    "moreAppsAria": "Ứng dụng khác của TaiOne (mở trong thẻ mới)",
+    "share": "Chia sẻ",
+    "shareCopied": "Đã sao chép liên kết.",
+    "shareFailed": "Không thể chia sẻ hoặc sao chép liên kết.",
+    "clear": "Xóa",
+    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+  },
+  "th": {
+    "name": "ไทย",
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
+    "moreApps": "แอปอื่น ๆ ของ TaiOne ↗",
+    "moreAppsAria": "แอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)",
+    "share": "แชร์",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "ไม่สามารถแชร์หรือคัดลอกลิงก์ได้",
+    "clear": "ล้าง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+/**
+ * Seven Types of Rest (Saundra Dalton-Smith model) — 14-item intuitive scale
+ * Positive, non-clinical self-exploration content in zh-TW, zh-CN, en, ja (others fallback to en).
+ */
+const REST_ORDER = ['mental', 'sensory', 'physical', 'emotional', 'social', 'creative', 'spiritual'];
+
+const REST_ICON_PATHS = {
+  physical: '<path d="M12 4a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 4Z"/><path d="M6.5 11.5c2-1.2 9-1.2 11 0"/><path d="M12 10.6v4.6l-2.6 4.3"/><path d="M12 15.2l2.6 4.3"/>',
+  mental: '<circle cx="12" cy="12" r="7.5"/><path d="M9.5 10.5c.8-1.2 4.2-1.2 5 0"/><path d="M9 14.2h6"/><path d="M12 4.5V2.8"/><path d="M12 21.2v-1.7"/>',
+  sensory: '<path d="M3.5 12s3.2-5 8.5-5 8.5 5 8.5 5-3.2 5-8.5 5-8.5-5-8.5-5Z"/><circle cx="12" cy="12" r="2.2"/><path d="M4.5 19.5 19.5 4.5"/>',
+  creative: '<path d="M12 3.5c3.2 0 5.5 2.4 5.5 5.4 0 2-1.1 3.4-2.3 4.5-.6.6-1 1.3-1.1 2.1h-4.2c-.1-.8-.5-1.5-1.1-2.1-1.2-1.1-2.3-2.5-2.3-4.5 0-3 2.3-5.4 5.5-5.4Z"/><path d="M9.8 18.2h4.4"/><path d="M10.6 20.6h2.8"/>',
+  emotional: '<path d="M12 19.5s-6.5-4.1-6.5-8.8A3.8 3.8 0 0 1 12 8.2a3.8 3.8 0 0 1 6.5 2.5c0 4.7-6.5 8.8-6.5 8.8Z"/>',
+  social: '<circle cx="9" cy="9.5" r="2.5"/><circle cx="15.5" cy="10.2" r="2.1"/><path d="M4.5 18.5c.6-2.7 2.4-4 4.5-4s3.9 1.3 4.5 4"/><path d="M14.5 18.5c.4-1.9 1.6-3 3.2-3 1.1 0 2 .5 2.6 1.5"/>',
+  spiritual: '<path d="M12 3.5v17"/><path d="M6.5 9.5c2.2 0 5.5-1.2 5.5-4.5 0 3.3 3.3 4.5 5.5 4.5"/><path d="M7.5 15.5c1.8 0 4.5-1 4.5-3.8 0 2.8 2.7 3.8 4.5 3.8"/>'
+};
+
+// Fixed 14-item sequence alternating across the 7 rest dimensions (2 items per dimension)
+const QUESTION_MAP = [
+  { id: 'q1', type: 'physical' },
+  { id: 'q2', type: 'mental' },
+  { id: 'q3', type: 'sensory' },
+  { id: 'q4', type: 'creative' },
+  { id: 'q5', type: 'emotional' },
+  { id: 'q6', type: 'social' },
+  { id: 'q7', type: 'spiritual' },
+  { id: 'q8', type: 'physical' },
+  { id: 'q9', type: 'mental' },
+  { id: 'q10', type: 'sensory' },
+  { id: 'q11', type: 'creative' },
+  { id: 'q12', type: 'emotional' },
+  { id: 'q13', type: 'social' },
+  { id: 'q14', type: 'spiritual' }
+];
+
+// Realistic example scores for the Home preview card
+const SAMPLE_DEFICITS = {
+  sensory: 88,
+  mental: 75,
+  emotional: 63,
+  physical: 50,
+  creative: 38,
+  social: 38,
+  spiritual: 25
+};
+
+const REST_CONTENT = {
+  'zh-TW': {
+    appTitle: '休息體質處方',
+    appSubtitle: '七大休息模型 · 14 題 · 約 2 分鐘',
+    homeHeadline: '明明睡滿 8 小時，為什麼還是覺得累？',
+    homeLead: '睡眠只能補足「生理休息」的一部分。花 2 分鐘盤點七種日常能量缺口，領取一份專屬本週的「休息體質處方籤」。',
+    startBtn: '開始檢測休息體質',
+    resumeBtn: '繼續上次檢測（第 {n}/14 題）',
+    viewLastBtn: '查看上次處方籤',
+    previewEyebrow: '處方籤預覽 · 真實範例',
+    previewTitle: '本週優先補充：感官休息 · 心理休息',
+    previewHint: '完成 14 題後，可檢視完整七格缺口刻度、10 分鐘充電小事，並下載 1080×1350 暖紙處方籤圖卡。',
+    previewDemoBtn: '先看範例處方',
+    disclaimer: '僅供自我探索與娛樂參考，非專業醫療或心理診斷。',
+    quizEyebrow: '直覺作答 · 依最近兩週的真實感受',
+    quizProgressLabel: '第 {n} / 14 題',
+    quizSideTitle: '不用想太久，選最貼近這兩週的頻率',
+    quizSideHint: '單擊選項會自動前往下一題；隨時可按「上一題」修改，支援鍵盤數字鍵 1–5。',
+    prevBtn: '上一題',
+    backHomeBtn: '回首頁',
+    scaleLabels: [
+      { value: 1, label: '幾乎沒有', note: '這兩週很少出現' },
+      { value: 2, label: '偶爾如此', note: '一週大概 1 次' },
+      { value: 3, label: '時常發生', note: '一週出現 2–3 次' },
+      { value: 4, label: '經常如此', note: '幾乎隔天就會遇到' },
+      { value: 5, label: '非常頻繁', note: '幾乎每天都在消耗' }
+    ],
+    resultEyebrow: 'REST PRESCRIPTION',
+    overallLabel: '綜合缺口指數',
+    topTwoTitle: '本週最該先補的 2 種休息',
+    balancedTitle: '目前你的七種休息相當平衡',
+    balancedLead: '你的各項缺口都處於低檔，代表近期節奏照顧得不錯。以下提供兩件 10 分鐘溫和保養小事，幫你維持這份餘裕。',
+    priorityBadge1: '優先處方 01',
+    priorityBadge2: '優先處方 02',
+    rechargeHeading: '10 分鐘充電小事',
+    gaugeTitle: '七格能量缺口刻度',
+    gaugeHint: '點擊任一列可切換下方休息百科',
+    atlasTitle: '七種休息百科',
+    atlasSub: '點擊切換檢視定義、常見訊號與微習慣',
+    atlasDefLabel: '什麼是這種休息',
+    atlasSignalLabel: '常見缺口訊號',
+    atlasMicroLabel: '本週溫和微習慣',
+    downloadCardBtn: '下載處方籤圖卡 (PNG)',
+    shareResultBtn: '分享處方摘要',
+    retakeBtn: '重新檢測',
+    demoBanner: '目前顯示的是範例處方，隨時可開始你自己的 14 題檢測。',
+    startOwnBtn: '開始我的檢測',
+    cardDownloaded: '已下載 1080×1350 處方籤圖卡。',
+    cardFailed: '無法生成圖卡，請稍後再試。',
+    shareSummaryTemplate: '我的【休息體質處方】綜合缺口 {overall}%：本週最該先補「{t1}（{s1}%）」與「{t2}（{s2}%）」。來測測你缺哪一種休息：',
+    shareBalancedTemplate: '我的【休息體質處方】綜合缺口 {overall}%，七種休息目前維持得相當平衡！來測測你的休息體質：',
+    verdicts: {
+      high: '你的電量不是沒充，而是插錯了插座。先停下硬撐，這週把最缺的兩格補回來。',
+      mid: '你有些地方正悄悄透支。不需要請長假，每天挪出 10 分鐘對症充電就能鬆一口氣。',
+      low: '你的整體休息節奏相當穩定，只要偶爾幫最高的那一兩格放放氣就很足夠。',
+      zero: '難得的輕盈狀態！繼續保持你現在的步調，偶爾留白給自己。'
+    },
+    cardFooter: '休息體質處方 · by TaiOne',
+    cardSubTitle: '本週最該先補的 2 種休息',
+    cardDatePrefix: '處方日期',
+    questions: [
+      '早上醒來時，肩頸、下背或眼神依然感到緊繃沉重，像身體整晚都在值班。',
+      '明明躺上床準備睡了，腦袋卻還在排演明天的待辦、對話或沒做完的小事。',
+      '一天結束後，對手機通知音、室內白光或旁人說話聲特別容易感到煩躁刺耳。',
+      '需要想點子、寫東西或解決問題時，腦中一片乾涸，覺得自己一直在消耗卻沒有輸入。',
+      '在工作或日常相處中，常常必須保持客氣、體貼或微笑，把真實的委屈與疲憊先吞下去。',
+      '花了很多時間配合應酬、寒暄或待在需要「表現得體」的關係裡，聚會完反而更累。',
+      '每天照表操課把事情做完，心裡卻偶爾浮現「我忙這些到底是為了什麼」的空洞感。',
+      '久坐或忙了一天下來，明明沒做劇烈運動，四肢卻像灌了鉛一樣只想癱著。',
+      '手邊的事並不複雜，卻常常盯著螢幕發呆、難以專心，連決定晚餐吃什麼都覺得費力。',
+      '不知不覺盯著螢幕、滑著資訊好幾個小時，眼睛酸澀卻還是停不下來。',
+      '已經好一陣子沒有單純停下來看看天空、植物、藝術或任何「沒有目的」的美好事物。',
+      '總習慣先照顧別人的感受、很難乾脆說「不」，獨處時才發現心裡其實很透支。',
+      '很久沒有和「不用刻意找話題、安靜待在一起也自在」的人好好相處，或徹底享受一段不被打擾的獨處。',
+      '覺得自己和周遭世界有點脫節，缺少能讓內心感到踏實、被接住或有歸屬感的時刻。'
+    ],
+    types: {
+      physical: {
+        name: '生理休息',
+        en: 'Physical',
+        short: '身體需要真正鬆開緊繃',
+        insight: '不是只靠多睡一小時，而是讓緊繃的肌筋膜、眼睛與循環從「持續待機」切換到溫和修復。',
+        actions: [
+          '離開座位做 10 分鐘慢速伸展，特別放鬆肩頸、手腕與小腿，配合緩慢吐氣。',
+          '用溫熱毛巾敷眼與後頸 10 分鐘，或泡一杯溫開水，讓身體徹底卸下防備。'
+        ],
+        definition: '分為「被動生理休息」（睡眠、小睡）與「主動生理休息」（柔和伸展、散步、熱敷、深呼吸），讓身體恢復彈性。',
+        signals: '睡醒仍覺得全身僵硬、久坐肩頸緊繃、下班後只想攤平卻越躺越累。',
+        microHabit: '每工作 60 分鐘起身倒水並轉動肩膀 30 秒，睡前 15 分鐘做 3 組腹式深呼吸。'
+      },
+      mental: {
+        name: '心理休息',
+        en: 'Mental',
+        short: '大腦需要暫停背景運轉',
+        insight: '你的大腦同時開了太多分頁，即使身體靜止，思緒仍在背景高速空轉、消耗決策電量。',
+        actions: [
+          '拿一張空白紙做「10 分鐘腦內傾倒」，把盤旋在心頭的待辦與雜念全部寫下來，寫完就闔上。',
+          '把手機放遠，閉眼聽一段單純的白噪音或雨聲 10 分鐘，刻意不做任何規劃與判斷。'
+        ],
+        definition: '讓負責專注、記憶與做決定的認知系統暫時下線，把腦中未完成的迴圈清空。',
+        signals: '睡前腦袋停不下來、看字看兩行就分神、連選晚餐吃什麼都覺得心累。',
+        microHabit: '床頭放一本小紙本，睡前把明天最重要的 3 件事寫出來，告訴大腦「已經記好了」。'
+      },
+      sensory: {
+        name: '感官休息',
+        en: 'Sensory',
+        short: '神經需要遠離聲光轟炸',
+        insight: '螢幕藍光、紅點通知、背景噪音與資訊流，正讓你的感官長期處於超載警戒狀態。',
+        actions: [
+          '開啟手機飛航或勿擾模式 10 分鐘，調暗室內燈光、閉上眼睛，讓耳朵與視覺一起進入靜音。',
+          '走到窗邊或陽台遠望 20 公尺外的景物，不帶手機，單純感受自然光線與空氣流動。'
+        ],
+        definition: '刻意減少視覺、聽覺與數位刺激，讓過載的神經系統回到安靜基準線。',
+        signals: '對通知聲與白光特別煩躁、眼睛乾澀卻停不下滑手機、傍晚容易頭脹。',
+        microHabit: '吃飯時把手機蓋面朝下，睡前 30 分鐘改開暖黃小燈、關閉非必要推播。'
+      },
+      creative: {
+        name: '創意休息',
+        en: 'Creative',
+        short: '靈感需要無目的的美感滋養',
+        insight: '當你長期只做「解決問題」的輸出，內在美感水庫會見底，看什麼都只剩任務與效率。',
+        actions: [
+          '出門散步 10 分鐘，不聽 Podcast、不回訊息，只觀察路邊光影、葉子紋理或建築細節。',
+          '翻幾頁攝影集、畫冊、詩集或聽一首純音樂，單純欣賞而不強迫自己產生任何產出。'
+        ],
+        definition: '透過大自然、藝術、音樂與「沒有 KPI 的欣賞」，重新喚醒內在的好奇心與驚奇感。',
+        signals: '想點子時腦袋乾涸、對原本喜歡的事提不起勁、生活只剩重複的待辦清單。',
+        microHabit: '在桌面放一盆小植物或一張喜歡的明信片，每週留一次「沒有目的的散步」。'
+      },
+      emotional: {
+        name: '情緒休息',
+        en: 'Emotional',
+        short: '心裡需要不用演戲的空間',
+        insight: '長時間扮演體貼、可靠、情緒穩定的角色，會讓真實感受沒有出口而悄悄耗竭。',
+        actions: [
+          '花 10 分鐘寫一段只給自己看的誠實筆記，把今天「其實有點委屈或不想配合」的話原封不動寫出來。',
+          '找一個讓你完全安心的人，或對著自己溫柔承認「今天我真的累了，不需要表現完美」。'
+        ],
+        definition: '卸下討好與情緒勞動的面具，允許自己誠實感受、不急著當個「好說話的大人」。',
+        signals: '很難拒絕別人、習慣先顧全大局、獨處時突然覺得很委屈或莫名想躲起來。',
+        microHabit: '遇到超出負荷的請求時，練習先說「我需要確認一下時間，晚點回覆你」。'
+      },
+      social: {
+        name: '社交休息',
+        en: 'Social',
+        short: '關係需要從消耗轉回滋養',
+        insight: '消耗你的不一定是人群本身，而是必須「維持人設、不停接話」的耗能互動。',
+        actions: [
+          '給自己 10 分鐘「完全不用回覆任何人」的合法獨處，泡杯茶或咖啡，享受不被打擾的片刻。',
+          '傳一則輕鬆短訊給那位「不用客套也自在」的老友，或婉拒一場其實不想去的寒暄。'
+        ],
+        definition: '分辨「消耗型社交」與「滋養型連結」，在真誠無壓力的陪伴與高品質獨處之間找回平衡。',
+        signals: '聚會完比上班還累、看到未讀訊息就想逃避、很久沒和能安靜並肩的人相處。',
+        microHabit: '每週為自己預留一段行事曆上的「空白獨處時段」，像重要會議一樣保護它。'
+      },
+      spiritual: {
+        name: '心靈休息',
+        en: 'Spiritual',
+        short: '內在需要踏實的歸屬與意義',
+        insight: '當日子只剩下趕進度與交代任務，內心容易失去錨點，渴望被接住與感到自己正在往在意的地方走。',
+        actions: [
+          '靜坐 10 分鐘，寫下今天 3 件微小卻讓你覺得「真好」的片刻，重新連回生活的溫度。',
+          '做一件微小但不求回報的善意行動（例如真誠感謝某個人、整理一個角落），感受與世界的連結。'
+        ],
+        definition: '超越日常瑣事，透過靜心、感恩、價值感或社群歸屬，讓內心感到安穩、有意義與被接住。',
+        signals: '按表操課卻覺得空洞、常懷疑忙碌的意義、覺得自己像旁觀者一樣與生活脫節。',
+        microHabit: '睡前花 1 分鐘回想今天一件值得感謝的小事，每週做一件與自身價值相符的小行動。'
+      }
+    }
+  },
+  'zh-CN': {
+    appTitle: '休息体质处方',
+    appSubtitle: '七大休息模型 · 14 题 · 约 2 分钟',
+    homeHeadline: '明明睡满 8 小时，为什么还是觉得累？',
+    homeLead: '睡眠只能补足「生理休息」的一部分。花 2 分钟盘点七种日常能量缺口，领取一份专属本周的「休息体质处方签」。',
+    startBtn: '开始检测休息体质',
+    resumeBtn: '继续上次检测（第 {n}/14 题）',
+    viewLastBtn: '查看上次处方签',
+    previewEyebrow: '处方签预览 · 真实范例',
+    previewTitle: '本周优先补充：感官休息 · 心理休息',
+    previewHint: '完成 14 题后，可查看完整七格缺口刻度、10 分钟充电小事，并下载 1080×1350 暖纸处方签图卡。',
+    previewDemoBtn: '先看范例处方',
+    disclaimer: '仅供自我探索与娱乐参考，非专业医疗或心理诊断。',
+    quizEyebrow: '直觉作答 · 依最近两周的真实感受',
+    quizProgressLabel: '第 {n} / 14 题',
+    quizSideTitle: '不用想太久，选最贴近这两周的频率',
+    quizSideHint: '单击选项会自动前往下一题；随时可按「上一题」修改，支持键盘数字键 1–5。',
+    prevBtn: '上一题',
+    backHomeBtn: '回首页',
+    scaleLabels: [
+      { value: 1, label: '几乎没有', note: '这两周很少出现' },
+      { value: 2, label: '偶尔如此', note: '一周大概 1 次' },
+      { value: 3, label: '时常发生', note: '一周出现 2–3 次' },
+      { value: 4, label: '经常如此', note: '几乎隔天就会遇到' },
+      { value: 5, label: '非常频繁', note: '几乎每天都在消耗' }
+    ],
+    resultEyebrow: 'REST PRESCRIPTION',
+    overallLabel: '综合缺口指数',
+    topTwoTitle: '本周最该先补的 2 种休息',
+    balancedTitle: '目前你的七种休息相当平衡',
+    balancedLead: '你的各项缺口都处于低位，说明近期节奏照顾得不错。以下提供两件 10 分钟温和保养小事，帮你维持这份余裕。',
+    priorityBadge1: '优先处方 01',
+    priorityBadge2: '优先处方 02',
+    rechargeHeading: '10 分钟充电小事',
+    gaugeTitle: '七格能量缺口刻度',
+    gaugeHint: '点击任一列可切换下方休息百科',
+    atlasTitle: '七种休息百科',
+    atlasSub: '点击切换查看定义、常见信号与微习惯',
+    atlasDefLabel: '什么是这种休息',
+    atlasSignalLabel: '常见缺口信号',
+    atlasMicroLabel: '本周温和微习惯',
+    downloadCardBtn: '下载处方签图卡 (PNG)',
+    shareResultBtn: '分享处方摘要',
+    retakeBtn: '重新检测',
+    demoBanner: '当前显示的是范例处方，随时可开始你自己的 14 题检测。',
+    startOwnBtn: '开始我的检测',
+    cardDownloaded: '已下载 1080×1350 处方签图卡。',
+    cardFailed: '无法生成图卡，请稍后再试。',
+    shareSummaryTemplate: '我的【休息体质处方】综合缺口 {overall}%：本周最该先补「{t1}（{s1}%）」与「{t2}（{s2}%）」。来测测你缺哪一种休息：',
+    shareBalancedTemplate: '我的【休息体质处方】综合缺口 {overall}%，七种休息目前维持得相当平衡！来测测你的休息体质：',
+    verdicts: {
+      high: '你的电量不是没充，而是插错了插座。先停下硬撑，这周把最缺的两格补回来。',
+      mid: '你有些地方正悄悄透支。不需要请长假，每天挪出 10 分钟对症充电就能松一口气。',
+      low: '你的整体休息节奏相当稳定，只要偶尔帮最高的那一两格放放气就很足够。',
+      zero: '难得的轻盈状态！继续保持你现在的步调，偶尔留白给自己。'
+    },
+    cardFooter: '休息体质处方 · by TaiOne',
+    cardSubTitle: '本周最该先补的 2 种休息',
+    cardDatePrefix: '处方日期',
+    questions: [
+      '早上醒来时，肩颈、下背或眼神依然感到紧绷沉重，像身体整晚都在值班。',
+      '明明躺上床准备睡了，脑袋却还在排演明天的待办、对话或没做完的小事。',
+      '一天结束后，对手机通知音、室内白光或旁人说话声特别容易感到烦躁刺耳。',
+      '需要想点子、写东西或解决问题时，脑中一片干涸，觉得自己一直在消耗却没有输入。',
+      '在工作或日常相处中，常常必须保持客气、体贴或微笑，把真实的委屈与疲惫先吞下去。',
+      '花了很多时间配合应酬、寒暄或待在需要「表现得体」的关系里，聚会完反而更累。',
+      '每天照表操课把事情做完，心里却偶尔浮现「我忙这些到底是为了什么」的空洞感。',
+      '久坐或忙了一天下来，明明没做剧烈运动，四肢却像灌了铅一样只想瘫着。',
+      '手边的事并不复杂，却常常盯着屏幕发呆、难以专心，连决定晚餐吃什么都觉得费力。',
+      '不知不觉盯着屏幕、刷着信息好几个小时，眼睛酸涩却还是停不下来。',
+      '已经好一阵子没有单纯停下来看看天空、植物、艺术或任何「没有目的」的美好事物。',
+      '总习惯先照顾别人的感受、很难干脆说「不」，独处时才发现心里其实很透支。',
+      '很久没有和「不用刻意找话题、安静待在一起也自在」的人好好相处，或彻底享受一段不被打扰的独处。',
+      '觉得自己和周遭世界有点脱节，缺少能让内心感到踏实、被接住或有归属感的时刻。'
+    ],
+    types: {
+      physical: {
+        name: '生理休息',
+        en: 'Physical',
+        short: '身体需要真正松开紧绷',
+        insight: '不是只靠多睡一小时，而是让紧绷的肌筋膜、眼睛与循环从「持续待机」切换到温和修复。',
+        actions: [
+          '离开座位做 10 分钟慢速伸展，特别放松肩颈、手腕与小腿，配合缓慢吐气。',
+          '用温热毛巾敷眼与后颈 10 分钟，或泡一杯温开水，让身体彻底卸下防备。'
+        ],
+        definition: '分为「被动生理休息」（睡眠、小睡）与「主动生理休息」（柔和伸展、散步、热敷、深呼吸），让身体恢复弹性。',
+        signals: '睡醒仍觉得全身僵硬、久坐肩颈紧绷、下班后只想摊平却越躺越累。',
+        microHabit: '每工作 60 分钟起身倒水并转动肩膀 30 秒，睡前 15 分钟做 3 组腹式深呼吸。'
+      },
+      mental: {
+        name: '心理休息',
+        en: 'Mental',
+        short: '大脑需要暂停后台运转',
+        insight: '你的大脑同时开了太多标签页，即使身体静止，思绪仍在后台高速空转、消耗决策电量。',
+        actions: [
+          '拿一张空白纸做「10 分钟脑内倾倒」，把盘旋在心头的待办与杂念全部写下来，写完就合上。',
+          '把手机放远，闭眼听一段单纯的白噪音或雨声 10 分钟，刻意不做任何规划与判断。'
+        ],
+        definition: '让负责专注、记忆与做决定的认知系统暂时下线，把脑中未完成的循环清空。',
+        signals: '睡前脑袋停不下来、看字看两行就分神、连选晚餐吃什么都觉得心累。',
+        microHabit: '床头放一本小纸本，睡前把明天最重要的 3 件事写出来，告诉大脑「已经记好了」。'
+      },
+      sensory: {
+        name: '感官休息',
+        en: 'Sensory',
+        short: '神经需要远离声光轰炸',
+        insight: '屏幕蓝光、红点通知、背景噪音与信息流，正让你的感官长期处于超载警戒状态。',
+        actions: [
+          '开启手机飞行或勿扰模式 10 分钟，调暗室内灯光、闭上眼睛，让耳朵与视觉一起进入静音。',
+          '走到窗边或阳台远望 20 米外的景物，不带手机，单纯感受自然光线与空气流动。'
+        ],
+        definition: '刻意减少视觉、听觉与数字刺激，让过载的神经系统回到安静基准线。',
+        signals: '对通知声与白光特别烦躁、眼睛干涩却停不下刷手机、傍晚容易头胀。',
+        microHabit: '吃饭时把手机盖面朝下，睡前 30 分钟改开暖黄小灯、关闭非必要推送。'
+      },
+      creative: {
+        name: '创意休息',
+        en: 'Creative',
+        short: '灵感需要无目的的美感滋养',
+        insight: '当你长期只做「解决问题」的输出，内在美感水库会见底，看什么都只剩任务与效率。',
+        actions: [
+          '出门散步 10 分钟，不听播客、不回消息，只观察路边光影、叶子纹理或建筑细节。',
+          '翻几页摄影集、画册、诗集或听一首纯音乐，单纯欣赏而不强迫自己产生任何产出。'
+        ],
+        definition: '透过大自然、艺术、音乐与「没有 KPI 的欣赏」，重新唤醒内在的好奇心与惊奇感。',
+        signals: '想点子时脑袋干涸、对原本喜欢的事提不起劲、生活只剩重复的待办清单。',
+        microHabit: '在桌面放一盆小植物或一张喜欢的明信片，每周留一次「没有目的的散步」。'
+      },
+      emotional: {
+        name: '情绪休息',
+        en: 'Emotional',
+        short: '心里需要不用演戏的空间',
+        insight: '长时间扮演体贴、可靠、情绪稳定的角色，会让真实感受没有出口而悄悄耗竭。',
+        actions: [
+          '花 10 分钟写一段只给自己看的诚实笔记，把今天「其实有点委屈或不想配合」的话原封不动写出来。',
+          '找一个让你完全安心的人，或对着自己温柔承认「今天我真的累了，不需要表现完美」。'
+        ],
+        definition: '卸下讨好与情绪劳动的面具，允许自己诚实感受、不急着当个「好说话的大人」。',
+        signals: '很难拒绝别人、习惯先顾全大局、独处时突然觉得很委屈或莫名想躲起来。',
+        microHabit: '遇到超出负荷的请求时，练习先说「我需要确认一下时间，晚点回复你」。'
+      },
+      social: {
+        name: '社交休息',
+        en: 'Social',
+        short: '关系需要从消耗转回滋养',
+        insight: '消耗你的不一定是人群本身，而是必须「维持人设、不停接话」的耗能互动。',
+        actions: [
+          '给自己 10 分钟「完全不用回复任何人」的合法独处，泡杯茶或咖啡，享受不被打扰的片刻。',
+          '发一条轻松短讯给那位「不用客套也自在」的老友，或婉拒一场其实不想去的寒暄。'
+        ],
+        definition: '分辨「消耗型社交」与「滋养型连结」，在真诚无压力的陪伴与高质量独处之间找回平衡。',
+        signals: '聚会完比上班还累、看到未读消息就想逃避、很久没和能安静并肩的人相处。',
+        microHabit: '每周为自己预留一段日历上的「空白独处时段」，像重要会议一样保护它。'
+      },
+      spiritual: {
+        name: '心灵休息',
+        en: 'Spiritual',
+        short: '内在需要踏实的归属与意义',
+        insight: '当日子只剩下赶进度与交代任务，内心容易失去锚点，渴望被接住与感到自己正在往在意的地方走。',
+        actions: [
+          '静坐 10 分钟，写下今天 3 件微小却让你觉得「真好」的片刻，重新连回生活的温度。',
+          '做一件微小但不求回报的善意行动（例如真诚感谢某个人、整理一个角落），感受与世界的连结。'
+        ],
+        definition: '超越日常琐事，透过静心、感恩、价值感或社群归属，让内心感到安稳、有意义与被接住。',
+        signals: '按表操课却觉得空洞、常怀疑忙碌的意义、觉得自己像旁观者一样与生活脱节。',
+        microHabit: '睡前花 1 分钟回想今天一件值得感谢的小事，每周做一件与自身价值相符的小行动。'
+      }
+    }
+  },
+  'en': {
+    appTitle: 'Rest Prescription',
+    appSubtitle: '7 Types of Rest · 14 items · ~2 min',
+    homeHeadline: 'Slept 8 hours, yet still waking up tired?',
+    homeLead: 'Sleep only refills part of your physical tank. Take 2 minutes to map your seven rest deficits and receive a calm, actionable weekly rest prescription.',
+    startBtn: 'Start Rest Check',
+    resumeBtn: 'Continue check (Q{n}/14)',
+    viewLastBtn: 'View last prescription',
+    previewEyebrow: 'Prescription Preview · Sample',
+    previewTitle: 'Priority this week: Sensory · Mental Rest',
+    previewHint: 'Finish 14 quick items to see your 7-bar deficit gauge, gentle 10-minute reset ideas, and a downloadable 1080×1350 prescription card.',
+    previewDemoBtn: 'View sample card',
+    disclaimer: 'For self-exploration and entertainment only; not medical or psychological advice.',
+    quizEyebrow: 'Go with your gut · Past 2 weeks',
+    quizProgressLabel: 'Question {n} / 14',
+    quizSideTitle: 'Pick the frequency that best matches your last two weeks',
+    quizSideHint: 'Tap an option to advance automatically. You can step back anytime or use keys 1–5.',
+    prevBtn: 'Previous',
+    backHomeBtn: 'Home',
+    scaleLabels: [
+      { value: 1, label: 'Rarely', note: 'Almost never lately' },
+      { value: 2, label: 'Occasionally', note: 'Around once a week' },
+      { value: 3, label: 'Sometimes', note: '2–3 times a week' },
+      { value: 4, label: 'Often', note: 'Almost every other day' },
+      { value: 5, label: 'Very often', note: 'Nearly every day' }
+    ],
+    resultEyebrow: 'REST PRESCRIPTION',
+    overallLabel: 'Overall Deficit',
+    topTwoTitle: 'Top 2 Rests to Refill This Week',
+    balancedTitle: 'Your seven rest types look well balanced',
+    balancedLead: 'Your deficit scores are low across the board. Here are two gentle 10-minute maintenance habits to protect your calm rhythm.',
+    priorityBadge1: 'Priority 01',
+    priorityBadge2: 'Priority 02',
+    rechargeHeading: '10-Minute Recharge',
+    gaugeTitle: '7-Type Rest Deficit Gauge',
+    gaugeHint: 'Tap any bar to inspect its guide below',
+    atlasTitle: '7 Types of Rest Guide',
+    atlasSub: 'Tap a rest type to view signals and micro-habits',
+    atlasDefLabel: 'What it means',
+    atlasSignalLabel: 'Common signs',
+    atlasMicroLabel: 'Gentle weekly habit',
+    downloadCardBtn: 'Download Card (PNG)',
+    shareResultBtn: 'Share Summary',
+    retakeBtn: 'Retake',
+    demoBanner: 'You are viewing a sample prescription. Start your own 14-item check anytime.',
+    startOwnBtn: 'Start My Check',
+    cardDownloaded: 'Downloaded 1080×1350 prescription card.',
+    cardFailed: 'Could not render the card image.',
+    shareSummaryTemplate: 'My Rest Prescription (Overall deficit {overall}%): Top 2 to refill this week are {t1} ({s1}%) and {t2} ({s2}%). Check yours:',
+    shareBalancedTemplate: 'My Rest Prescription (Overall deficit {overall}%): All 7 rest types look well balanced right now! Check yours:',
+    verdicts: {
+      high: 'You are not failing to recharge—you may just be plugged into the wrong outlet. Start gently with your top two.',
+      mid: 'A couple of quiet tanks are running low. No long vacation needed—ten focused minutes a day can soften the load.',
+      low: 'Your overall rhythm is steady. A tiny release valve on your highest one or two bars is plenty.',
+      zero: 'A rare, light-footed balance. Keep honoring the pace that is working for you.'
+    },
+    cardFooter: 'Rest Prescription · by TaiOne',
+    cardSubTitle: 'Top 2 Rests to Refill This Week',
+    cardDatePrefix: 'Date',
+    questions: [
+      'When you wake up, your neck, shoulders, lower back, or eyes still feel tight and heavy, as if your body stayed on duty overnight.',
+      'Even after getting into bed, your mind keeps rehearsing tomorrow’s tasks, conversations, or unfinished loose ends.',
+      'By the end of the day, phone alerts, bright overhead lights, or background chatter feel unusually grating.',
+      'When you need fresh ideas or solutions, your mind feels dry—constantly outputting without enough quiet input.',
+      'At work or in daily life, you feel pressed to stay polite, composed, or cheerful while swallowing how tired you really feel.',
+      'You spend a lot of energy in polite small talk or social settings where you feel you have to perform, leaving more drained than before.',
+      'You check off every item on your daily schedule, yet occasionally feel a quiet hollowness asking what all the rush is for.',
+      'After a long day of sitting or rushing around, your limbs feel heavy even without strenuous exercise.',
+      'Simple tasks leave you staring blankly at the screen, and even choosing what to eat for dinner feels strangely exhausting.',
+      'Hours slip away scrolling or staring at screens; your eyes ache, yet it feels hard to put the device down.',
+      'It has been a while since you paused simply to look at the sky, plants, art, or something lovely with no agenda.',
+      'You tend to put others’ feelings first and struggle to say a clean “no,” only realizing how drained you are once alone.',
+      'It has been a while since you spent easy, unforced time with someone you trust—or enjoyed truly uninterrupted solitude.',
+      'You feel slightly disconnected from the world around you, missing moments that feel grounded, purposeful, or genuinely belonging.'
+    ],
+    types: {
+      physical: {
+        name: 'Physical Rest',
+        en: 'Physical',
+        short: 'Release hidden muscular tension',
+        insight: 'Restoring the body goes beyond extra sleep—it means helping tight muscles, eyes, and circulation step out of standby mode.',
+        actions: [
+          'Step away for 10 minutes of slow stretching for your neck, wrists, and calves with long, unhurried exhales.',
+          'Place a warm towel over your eyes or the back of your neck for 10 minutes, or sip warm water slowly.'
+        ],
+        definition: 'Includes both passive rest (sleep, naps) and active physical rest (gentle stretching, slow walks, warmth, deep breathing).',
+        signals: 'Waking up stiff, tight shoulders from desk hours, feeling heavy even after lying on the couch.',
+        microHabit: 'Stand up once an hour to roll your shoulders for 30 seconds, and take 3 slow belly breaths before bed.'
+      },
+      mental: {
+        name: 'Mental Rest',
+        en: 'Mental',
+        short: 'Pause background cognitive loops',
+        insight: 'Too many open tabs are running in your head—even when your body sits still, your mind keeps spending decision energy.',
+        actions: [
+          'Do a 10-minute brain dump on blank paper: write every lingering to-do and worry, then close the notebook.',
+          'Put your phone in another room and listen to soft rain or white noise for 10 minutes with zero planning.'
+        ],
+        definition: 'Giving the cognitive system responsible for focus, memory, and decisions a clean break from open loops.',
+        signals: 'Racing thoughts at bedtime, rereading the same line, feeling wiped out by tiny everyday choices.',
+        microHabit: 'Keep a notepad by your bed to park tomorrow’s top 3 items so your mind knows they are safely held.'
+      },
+      sensory: {
+        name: 'Sensory Rest',
+        en: 'Sensory',
+        short: 'Step out of screen and noise glare',
+        insight: 'Blue light, notification pings, harsh lighting, and constant feeds keep your nervous system on quiet high alert.',
+        actions: [
+          'Switch your phone to Do Not Disturb for 10 minutes, dim the lights, and close your eyes in total silence.',
+          'Look out a window at something far away for 10 minutes without your phone, letting your eyes soften.'
+        ],
+        definition: 'Intentionally lowering visual, auditory, and digital input so your nervous system can return to a calm baseline.',
+        signals: 'Irritability at pings or bright lights, dry eyes that keep scrolling anyway, evening head heaviness.',
+        microHabit: 'Place your phone face-down during meals and switch to warm lamp light 30 minutes before sleep.'
+      },
+      creative: {
+        name: 'Creative Rest',
+        en: 'Creative',
+        short: 'Refill wonder without an agenda',
+        insight: 'Pure problem-solving output drains your inner reservoir until everything starts looking like a checklist.',
+        actions: [
+          'Take a 10-minute walk with no podcast or messages—just notice light, leaves, textures, or quiet street corners.',
+          'Flip through a photo book, art print, poem, or instrumental track purely to enjoy it, with zero goal to produce.'
+        ],
+        definition: 'Reawakening curiosity and awe through nature, art, music, and unhurried appreciation with no KPI attached.',
+        signals: 'Feeling blank when brainstorming, losing spark for favorite hobbies, days feeling purely transactional.',
+        microHabit: 'Keep one small plant or favorite postcard at your desk and take one aimless walk each week.'
+      },
+      emotional: {
+        name: 'Emotional Rest',
+        en: 'Emotional',
+        short: 'Space to drop the polite mask',
+        insight: 'Constantly being the steady, agreeable, reliable one leaves your honest feelings nowhere to exhale.',
+        actions: [
+          'Spend 10 minutes writing an unfiltered note for your eyes only about what felt heavy or unfair today.',
+          'Tell a safe friend—or gently admit to yourself—that you are tired today and do not have to be effortless.'
+        ],
+        definition: 'Having room to be honest about how you feel instead of performing cheerfulness or managing everyone else’s comfort.',
+        signals: 'Trouble saying no, reflexively smoothing things over, sudden waves of quiet exhaustion when alone.',
+        microHabit: 'When asked for a favor beyond your capacity, try: “Let me check my bandwidth and get back to you.”'
+      },
+      social: {
+        name: 'Social Rest',
+        en: 'Social',
+        short: 'Shift from draining to nourishing ties',
+        insight: 'What drains you is rarely people alone—it is interactions where you must perform, entertain, or stay guarded.',
+        actions: [
+          'Claim 10 minutes of guilt-free solitude with a cup of tea where no one expects a reply from you.',
+          'Send a low-pressure note to a friend you can sit silently with, or gently pass on one obligatory hangout.'
+        ],
+        definition: 'Discerning between draining social obligations and restorative connection—plus protecting genuine solitude.',
+        signals: 'Leaving gatherings more tired than work, dreading unread chats, missing easy silence with trusted people.',
+        microHabit: 'Block one protected “no-plans” window on your calendar each week and treat it like a real appointment.'
+      },
+      spiritual: {
+        name: 'Spiritual Rest',
+        en: 'Spiritual',
+        short: 'Reconnect with meaning and grounding',
+        insight: 'When life turns into pure task completion, your inner compass craves warmth, belonging, and a sense of why.',
+        actions: [
+          'Sit quietly for 10 minutes and jot down 3 small moments today that felt genuinely warm or grounding.',
+          'Offer one quiet, unannounced kindness—a sincere thank-you or tidying a shared space—to feel connected again.'
+        ],
+        definition: 'Feeling grounded, purposeful, and part of something larger through stillness, gratitude, values, or community.',
+        signals: 'Going through the motions with a hollow feeling, wondering what the rush is for, feeling slightly detached.',
+        microHabit: 'Spend one quiet minute before sleep naming one small thing you are grateful for today.'
+      }
+    }
+  },
+  'ja': {
+    appTitle: '休息タイプ処方箋',
+    appSubtitle: '7つの休息モデル · 全14問 · 約2分',
+    homeHeadline: '8時間寝たのに、なぜまだ疲れているの？',
+    homeLead: '睡眠で補えるのは「身体の休息」の一部だけ。2分で7つの休息不足を見える化し、今週のやさしい「休息処方箋」を受け取りましょう。',
+    startBtn: '休息タイプを診断する',
+    resumeBtn: '前回の続きから（{n}/14問）',
+    viewLastBtn: '前回の処方箋を見る',
+    previewEyebrow: '処方箋プレビュー · サンプル',
+    previewTitle: '今週の優先チャージ：感覚の休息 · 思考の休息',
+    previewHint: '14問に答えると、7段階ゲージ・10分チャージ習慣・1080×1350の処方箋カード画像が生成されます。',
+    previewDemoBtn: 'サンプルを見る',
+    disclaimer: '自己理解とリフレッシュの参考用であり、医療・心理診断ではありません。',
+    quizEyebrow: '直感で回答 · ここ2週間の感覚',
+    quizProgressLabel: '第 {n} / 14 問',
+    quizSideTitle: '考えすぎず、ここ2週間に最も近い頻度を選んでください',
+    quizSideHint: '選ぶと自動で次へ進みます。「前へ」で修正でき、キーボードの 1〜5 でも操作できます。',
+    prevBtn: '前へ',
+    backHomeBtn: 'ホーム',
+    scaleLabels: [
+      { value: 1, label: 'ほとんどない', note: 'ここ2週間は稀' },
+      { value: 2, label: 'たまにある', note: '週に1回ほど' },
+      { value: 3, label: 'ときどきある', note: '週に2〜3回' },
+      { value: 4, label: 'よくある', note: 'ほぼ隔日' },
+      { value: 5, label: 'とても頻繁', note: 'ほぼ毎日' }
+    ],
+    resultEyebrow: 'REST PRESCRIPTION',
+    overallLabel: '総合不足スコア',
+    topTwoTitle: '今週まず補いたい 2つの休息',
+    balancedTitle: '7つの休息はとてもバランスが取れています',
+    balancedLead: 'どの項目も不足度が低く、今のペースを上手に保てています。心地よい余白を守るための10分メンテナンスをご提案します。',
+    priorityBadge1: '優先処方 01',
+    priorityBadge2: '優先処方 02',
+    rechargeHeading: '10分チャージの小さな行動',
+    gaugeTitle: '7つの休息不足ゲージ',
+    gaugeHint: '行をタップすると下の休息ガイドが切り替わります',
+    atlasTitle: '7つの休息ガイド',
+    atlasSub: 'タップして意味・サイン・小さな習慣を確認',
+    atlasDefLabel: 'この休息について',
+    atlasSignalLabel: 'よくある不足サイン',
+    atlasMicroLabel: '今週の小さな習慣',
+    downloadCardBtn: '処方箋カードを保存 (PNG)',
+    shareResultBtn: '結果をシェア',
+    retakeBtn: 'もう一度診断',
+    demoBanner: 'サンプルの処方箋を表示中です。いつでも自分の14問診断を始められます。',
+    startOwnBtn: '自分の診断を始める',
+    cardDownloaded: '1080×1350の処方箋カードを保存しました。',
+    cardFailed: 'カードの生成に失敗しました。',
+    shareSummaryTemplate: '私の【休息タイプ処方箋】総合不足 {overall}%：今週まず補いたいのは「{t1}（{s1}%）」と「{t2}（{s2}%）」。あなたの休息タイプも診断：',
+    shareBalancedTemplate: '私の【休息タイプ処方箋】総合不足 {overall}%。7つの休息がとてもバランス良く保てています！診断はこちら：',
+    verdicts: {
+      high: '充電不足ではなく、コンセントの種類が少し違っていただけかも。今週は上位2つからやさしく補いましょう。',
+      mid: '気づかないうちに少し消耗している領域があります。長期休暇は不要、毎日10分のピンポイント休息で軽くなります。',
+      low: '全体の休息リズムは安定しています。少し高めの1〜2項目をたまに緩めるだけで十分です。',
+      zero: 'とても軽やかなバランスです。今の心地よいペースを大切に続けてください。'
+    },
+    cardFooter: '休息タイプ処方箋 · by TaiOne',
+    cardSubTitle: '今週まず補いたい 2つの休息',
+    cardDatePrefix: '日付',
+    questions: [
+      '朝起きたとき、首や肩、腰や目の奥にこわばりや重だるさが残っている。',
+      '布団に入っても、明日の予定ややり残したこと、会話の振り返りが頭から離れない。',
+      '一日の終わりに、通知音や白い照明、周囲の話し声がいつもより刺激的に感じる。',
+      'アイデアを出したり文章を書くとき、頭が乾いたように感じ、出力ばかり続いている気がする。',
+      '仕事や日常で丁寧さや笑顔を保とうとして、本当の本音やしんどさを飲み込みがちだ。',
+      '気を使う会話や場に時間を使い、集まりのあとにどっと疲れを感じることがある。',
+      '日々のタスクはこなしているのに、「何のために急いでいるんだろう」とふと空虚に感じる。',
+      '激しい運動はしていないのに、デスクワークや移動のあと手足が鉛のように重い。',
+      '簡単な作業でも画面を見つめたまま集中できず、夕食を決めるだけで疲れてしまう。',
+      '気づけば何時間も画面を見続け、目が乾いているのにスマホを置きづらい。',
+      '空や植物、アートなど「目的のない美しいもの」をぼんやり眺める時間が最近ない。',
+      '相手の気持ちを優先して断れず、一人になってから心の消耗に気づくことが多い。',
+      '気負わず静かに過ごせる人との時間、または誰にも邪魔されない一人時間が不足している。',
+      '周囲とのつながりが薄く感じられ、心が落ち着く居場所や手応えが足りない気がする。'
+    ],
+    types: {
+      physical: {
+        name: '身体の休息',
+        en: 'Physical',
+        short: 'こわばりをやさしくほどく',
+        insight: '睡眠時間だけでなく、緊張した筋肉や目、巡りを「待機モード」から緩める時間が必要です。',
+        actions: [
+          '席を離れて10分だけ首・肩・手首・ふくらはぎをゆっくり伸ばし、長めに息を吐く。',
+          '蒸しタオルで目元と首の後ろを10分温めるか、白湯をゆっくり飲んで体を緩める。'
+        ],
+        definition: '睡眠や仮眠の「受動的な休息」と、ストレッチ・散歩・深呼吸などの「能動的な身体ケア」の両方を含みます。',
+        signals: '寝起きのだるさ、肩や首の張り、横になっても抜けない重さ。',
+        microHabit: '1時間に1回立ち上がって肩を30秒回し、寝る前に3回ゆっくり腹式呼吸をする。'
+      },
+      mental: {
+        name: '思考の休息',
+        en: 'Mental',
+        short: '頭のバックグラウンドを止める',
+        insight: '頭の中でタブが開きっぱなしになり、体が止まっていても判断エネルギーを消費し続けています。',
+        actions: [
+          '白い紙に10分間、気になっている予定や雑念をすべて書き出し、書き終えたら閉じる。',
+          'スマホを離し、雨音や環境音を10分だけ目を閉じて聴き、何も計画しない時間を作る。'
+        ],
+        definition: '集中・記憶・意思決定を担う認知の働きを一時停止させ、頭の中の未完了を空にすること。',
+        signals: '寝る前の思考ループ、同じ行を何度も読む、小さな選択が面倒になる。',
+        microHabit: '枕元にメモを置き、寝る前に明日の大事な3つを書き出して頭から降ろす。'
+      },
+      sensory: {
+        name: '感覚の休息',
+        en: 'Sensory',
+        short: '光と音の刺激から離れる',
+        insight: '画面の光、通知、生活音や情報流が続き、五感と神経がずっと警戒モードになっています。',
+        actions: [
+          '10分間だけスマホを通知オフにし、照明を落として目を閉じ、静けさの中で休む。',
+          'スマホを持たずに窓辺から遠くの景色を10分眺め、自然光と空気を感じる。'
+        ],
+        definition: '視覚・聴覚・デジタル刺激を意識的に減らし、過負荷になった神経を静かな基準に戻すこと。',
+        signals: '通知音や蛍光灯へのイライラ、目が疲れても画面を見続けてしまう。',
+        microHabit: '食事中はスマホを伏せ、就寝30分前から暖色の間接照明に切り替える。'
+      },
+      creative: {
+        name: '創造の休息',
+        en: 'Creative',
+        short: '目的のない美しさで満たす',
+        insight: '課題解決ばかり続けていると感性の泉が乾き、日常がただの作業リストに見えてしまいます。',
+        actions: [
+          '音声や通知を切って10分散歩し、光の影や葉の形、街の細部だけを眺める。',
+          '写真集や画集、詩やインスト音楽を「何かを得るため」ではなく純粋に味わう。'
+        ],
+        definition: '自然やアート、音楽など「成果を求めない鑑賞」を通じて好奇心とときめきを取り戻すこと。',
+        signals: '発想が浮かばない、好きだったことへの興味が薄れる、効率ばかり気になる。',
+        microHabit: '机に小さな植物や気に入ったポストカードを置き、週1回目的のない散歩をする。'
+      },
+      emotional: {
+        name: '感情の休息',
+        en: 'Emotional',
+        short: 'いい人を休める安心な場所',
+        insight: '穏やかで頼れる自分でい続けようとするほど、本音の置き場がなくなり静かに疲れていきます。',
+        actions: [
+          '誰にも見せないメモに10分間、「本当は少ししんどかったこと」をそのまま書き出す。',
+          '安心できる相手、あるいは自分自身に「今日は疲れたから完璧じゃなくていい」と認める。'
+        ],
+        definition: '気配りや感情労働の仮面を外し、ありのままの気持ちを安全に表現できる状態。',
+        signals: '頼まれごとを断れない、空気を優先しすぎる、一人になるとどっと虚しくなる。',
+        microHabit: '迷う依頼には「予定を確認してから返事します」と一拍置く習慣を作る。'
+      },
+      social: {
+        name: '対人の休息',
+        en: 'Social',
+        short: '消耗する関係から心地よい余白へ',
+        insight: '疲れの原因は人そのものではなく、「うまく振る舞わなければ」と力が入る関係性にあります。',
+        actions: [
+          '誰にも返信しなくていい10分間を確保し、お茶を淹れて静かな一人時間を味わう。',
+          '沈黙も心地よい友人に短い挨拶を送るか、気乗りしない誘いをやさしく見送る。'
+        ],
+        definition: '消耗する付き合いを減らし、自然体でいられるつながりと質の高い一人時間の調和をとること。',
+        signals: '集まりのあとにぐったりする、未読通知を見るのが重い、静かな時間が恋しい。',
+        microHabit: '毎週カレンダーに「予定を入れない一人時間」を先にブロックして守る。'
+      },
+      spiritual: {
+        name: '心の休息',
+        en: 'Spiritual',
+        short: '静かな手応えとつながりを取り戻す',
+        insight: '予定をこなすだけの日々が続くと、心の軸が揺らぎ「ここにいていい」という安心感を求めます。',
+        actions: [
+          '10分静かに座り、今日「ちょっと良かった」と感じた小さな瞬間を3つ書き留める。',
+          '見返りを求めない小さな親切（感謝を伝える、空間を整えるなど）を1つ行う。'
+        ],
+        definition: '静けさや感謝、大切にしたい価値観とのつながりを通じて、安心感と意味を思い出すこと。',
+        signals: '淡々とこなしているのに空虚、忙しさの意味を見失う、どこか置いていかれた感覚。',
+        microHabit: '寝る前の1分だけ、今日ありがたかった小さな出来事を1つ思い出す。'
+      }
+    }
+  }
+};
+
+function getRestContent(langCode) {
+  if (REST_CONTENT[langCode]) return REST_CONTENT[langCode];
+  if (typeof langCode === 'string' && langCode.startsWith('zh')) {
+    return langCode === 'zh-CN' ? REST_CONTENT['zh-CN'] : REST_CONTENT['zh-TW'];
+  }
+  return REST_CONTENT.en;
+}
+</script>
+<script>
+'use strict';
+
+/**
+ * Pure client-side 1080x1350 warm-paper "Rest Prescription Card" PNG generator.
+ * Uses dynamic ctx.measureText() wrapping (never hard-slicing strings with .slice()).
+ */
+function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+  const raw = String(text || '').trim();
+  if (!raw) return [];
+  const hasSpaces = /\s/.test(raw) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(raw);
+  const tokens = hasSpaces ? raw.split(/\s+/) : Array.from(raw);
+  const lines = [];
+  let current = '';
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    const next = current ? (hasSpaces ? current + ' ' + token : current + token) : token;
+    if (ctx.measureText(next).width <= maxWidth) {
+      current = next;
+    } else {
+      if (current) {
+        lines.push(current);
+        current = token;
+      } else {
+        // Single long token fallback by character measurement
+        let chunk = '';
+        for (const ch of Array.from(token)) {
+          if (ctx.measureText(chunk + ch).width <= maxWidth) {
+            chunk += ch;
+          } else {
+            if (chunk) lines.push(chunk);
+            chunk = ch;
+          }
+        }
+        current = chunk;
+      }
+      if (maxLines && lines.length >= maxLines) {
+        return lines;
+      }
+    }
+  }
+  if (current && (!maxLines || lines.length < maxLines)) {
+    lines.push(current);
+  }
+  return lines;
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+function renderPrescriptionCard(result, content) {
+  const W = 1080;
+  const H = 1350;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw Error('Canvas 2D unavailable');
+
+  const fontSans = 'system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Hiragino Sans", sans-serif';
+
+  // 1. Warm Muji paper background
+  ctx.fillStyle = '#F8F6EF';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle paper frame
+  ctx.strokeStyle = '#DDD7C8';
+  ctx.lineWidth = 2;
+  drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 28);
+  ctx.stroke();
+
+  // Inner top header band
+  const padX = 88;
+  let y = 102;
+
+  ctx.fillStyle = '#566861';
+  ctx.font = '600 22px ' + fontSans;
+  ctx.fillText('REST PRESCRIPTION', padX, y);
+
+  // Date on top right
+  const now = new Date();
+  const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+  ctx.textAlign = 'right';
+  ctx.fillText(content.cardDatePrefix + '  ' + dateStr, W - padX, y);
+  ctx.textAlign = 'left';
+
+  y += 56;
+  ctx.fillStyle = '#1E322C';
+  ctx.font = '700 46px ' + fontSans;
+  ctx.fillText(content.appTitle, padX, y);
+
+  // Overall score badge on right
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#566861';
+  ctx.font = '500 22px ' + fontSans;
+  ctx.fillText(content.overallLabel, W - padX, y - 24);
+  ctx.fillStyle = result.overall >= 45 ? '#B86B4B' : '#2D5A4C';
+  ctx.font = '700 48px ' + fontSans;
+  ctx.fillText(result.overall + '%', W - padX, y + 22);
+  ctx.textAlign = 'left';
+
+  // Verdict line (dynamic wrapping)
+  y += 42;
+  ctx.fillStyle = '#4A5D56';
+  ctx.font = '400 24px ' + fontSans;
+  const verdictLines = wrapCanvasLines(ctx, result.verdict, W - padX * 2 - 170, 2);
+  for (const line of verdictLines) {
+    ctx.fillText(line, padX, y);
+    y += 34;
+  }
+
+  // Divider
+  y += 14;
+  ctx.strokeStyle = '#E3DFD3';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(padX, y);
+  ctx.lineTo(W - padX, y);
+  ctx.stroke();
+
+  // 2. Seven-segment deficit gauge block
+  y += 44;
+  ctx.fillStyle = '#1E322C';
+  ctx.font = '600 24px ' + fontSans;
+  ctx.fillText(content.gaugeTitle, padX, y);
+
+  y += 28;
+  const topIds = new Set(result.topTwo.map(item => item.id));
+  const labelW = 190;
+  const pctW = 86;
+  const barX = padX + labelW;
+  const barW = W - padX * 2 - labelW - pctW;
+  const segCount = 10;
+  const segGap = 8;
+  const segW = (barW - segGap * (segCount - 1)) / segCount;
+  const rowH = 50;
+
+  for (let i = 0; i < result.ordered.length; i++) {
+    const item = result.ordered[i];
+    const info = content.types[item.id];
+    const isTop = topIds.has(item.id) && item.score > 0;
+    const rowY = y + i * rowH;
+
+    // Indicator dot for top 2
+    if (isTop) {
+      ctx.fillStyle = '#B86B4B';
+      ctx.beginPath();
+      ctx.arc(padX + 6, rowY + 18, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = isTop ? '#1E322C' : '#3E514A';
+    ctx.font = (isTop ? '700' : '500') + ' 24px ' + fontSans;
+    ctx.fillText(info.name, padX + (isTop ? 20 : 0), rowY + 26, labelW - 24);
+
+    // 10-segment Muji scale
+    const filledFloat = (item.score / 100) * segCount;
+    for (let s = 0; s < segCount; s++) {
+      const sx = barX + s * (segW + segGap);
+      const sy = rowY + 8;
+      const sh = 20;
+      const ratio = Math.max(0, Math.min(1, filledFloat - s));
+      ctx.fillStyle = '#ECE8DC';
+      drawRoundedRect(ctx, sx, sy, segW, sh, 5);
+      ctx.fill();
+      if (ratio > 0) {
+        ctx.fillStyle = isTop ? '#B86B4B' : (item.score >= 50 ? '#3E6859' : '#7C9B8B');
+        drawRoundedRect(ctx, sx, sy, Math.max(6, segW * ratio), sh, 5);
+        ctx.fill();
+      }
+    }
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = isTop ? '#B86B4B' : '#1E322C';
+    ctx.font = '700 24px ' + fontSans;
+    ctx.fillText(item.score + '%', W - padX, rowY + 26);
+    ctx.textAlign = 'left';
+  }
+
+  y += result.ordered.length * rowH + 22;
+
+  // Divider
+  ctx.strokeStyle = '#E3DFD3';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(padX, y);
+  ctx.lineTo(W - padX, y);
+  ctx.stroke();
+
+  // 3. Top 2 Priority Rest Cards
+  y += 42;
+  ctx.fillStyle = '#1E322C';
+  ctx.font = '700 26px ' + fontSans;
+  ctx.fillText(result.overall === 0 ? content.balancedTitle : content.cardSubTitle, padX, y);
+
+  y += 22;
+  const cardGap = 20;
+  const cardW = W - padX * 2;
+  const availableH = (H - 122) - y;
+  const cardH = Math.floor((availableH - cardGap) / 2);
+
+  for (let idx = 0; idx < 2; idx++) {
+    const item = result.topTwo[idx];
+    const info = content.types[item.id];
+    const cy = y + idx * (cardH + cardGap);
+
+    ctx.fillStyle = '#FFFEF9';
+    ctx.strokeStyle = '#E3DFD3';
+    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, padX, cy, cardW, cardH, 20);
+    ctx.fill();
+    ctx.stroke();
+
+    // Priority pill badge
+    const badgeText = idx === 0 ? content.priorityBadge1 : content.priorityBadge2;
+    ctx.font = '600 18px ' + fontSans;
+    const badgeW = Math.ceil(ctx.measureText(badgeText).width) + 28;
+    ctx.fillStyle = '#F6EAE3';
+    drawRoundedRect(ctx, padX + 28, cy + 24, badgeW, 34, 17);
+    ctx.fill();
+    ctx.fillStyle = '#9E5436';
+    ctx.fillText(badgeText, padX + 42, cy + 47);
+
+    // Type name + score
+    ctx.fillStyle = '#1E322C';
+    ctx.font = '700 28px ' + fontSans;
+    ctx.fillText(info.name + '  ·  ' + info.en, padX + 28 + badgeW + 16, cy + 50);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#B86B4B';
+    ctx.font = '700 28px ' + fontSans;
+    ctx.fillText(item.score + '%', padX + cardW - 28, cy + 50);
+    ctx.textAlign = 'left';
+
+    // Two 10-minute recharge micro-actions
+    let ay = cy + 92;
+    ctx.font = '400 21px ' + fontSans;
+    const textMaxW = cardW - 84;
+    for (let a = 0; a < 2; a++) {
+      const actionText = info.actions[a];
+      const lines = wrapCanvasLines(ctx, actionText, textMaxW, 2);
+      ctx.fillStyle = '#2D5A4C';
+      ctx.beginPath();
+      ctx.arc(padX + 36, ay - 7, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2A3B35';
+      for (const line of lines) {
+        ctx.fillText(line, padX + 52, ay);
+        ay += 30;
+      }
+      ay += 8;
+    }
+  }
+
+  // 4. Footer signature + single subtle disclaimer
+  const footY = H - 78;
+  ctx.fillStyle = '#1E322C';
+  ctx.font = '600 20px ' + fontSans;
+  ctx.fillText(content.cardFooter, padX, footY);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#6A7B74';
+  ctx.font = '400 17px ' + fontSans;
+  ctx.fillText(content.disclaimer, W - padX, footY);
+  ctx.textAlign = 'left';
+
+  return canvas;
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'rest-deficit.language';
+const stateStorageKey = 'rest-deficit.state.v1';
+
+const language = el('language');
+const dialog = el('helpDialog');
+const toast = el('toast');
+let toastTimer = 0;
+
+function showToast(message, durationMs = 2000) {
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = String(message ?? '');
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem(langStorageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+// App State
+const state = {
+  view: 'home', // 'home' | 'quiz' | 'result'
+  answers: Array(QUESTION_MAP.length).fill(null),
+  currentIndex: 0,
+  isAdvancing: false,
+  isDemoResult: false,
+  selectedAtlas: 'sensory',
+  lastResultScores: null
+};
+
+function currentLangCode() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(stateStorageKey);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.answers) && parsed.answers.length === QUESTION_MAP.length) {
+      state.answers = parsed.answers.map(v => (v >= 1 && v <= 5 ? Number(v) : null));
+    }
+    if (Number.isInteger(parsed.currentIndex) && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTION_MAP.length) {
+      state.currentIndex = parsed.currentIndex;
+    }
+    if (parsed.lastResultScores && typeof parsed.lastResultScores === 'object') {
+      state.lastResultScores = parsed.lastResultScores;
+    }
+  } catch {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(stateStorageKey, JSON.stringify({
+      answers: state.answers,
+      currentIndex: state.currentIndex,
+      lastResultScores: state.lastResultScores
+    }));
+  } catch {}
+}
+
+function countAnswered() {
+  return state.answers.filter(v => v !== null).length;
+}
+
+function computeResultFromScores(scoresMap, content) {
+  const ordered = REST_ORDER.map(id => {
+    const score = Math.max(0, Math.min(100, Math.round(Number(scoresMap[id] ?? 0))));
+    return { id, score };
+  });
+
+  // Sort for Top 2 priority (desc by score, tie-break by REST_ORDER)
+  const ranked = [...ordered].sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return REST_ORDER.indexOf(a.id) - REST_ORDER.indexOf(b.id);
+  });
+
+  const overall = Math.round(ordered.reduce((sum, item) => sum + item.score, 0) / ordered.length);
+  const verdict = overall === 0
+    ? content.verdicts.zero
+    : overall >= 62
+      ? content.verdicts.high
+      : overall >= 34
+        ? content.verdicts.mid
+        : content.verdicts.low;
+
+  return {
+    ordered,
+    ranked,
+    topTwo: ranked.slice(0, 2),
+    overall,
+    verdict
+  };
+}
+
+function computeScoresFromAnswers() {
+  const sums = {};
+  const counts = {};
+  for (const id of REST_ORDER) {
+    sums[id] = 0;
+    counts[id] = 0;
+  }
+  for (let i = 0; i < QUESTION_MAP.length; i++) {
+    const val = state.answers[i] ?? 1;
+    const type = QUESTION_MAP[i].type;
+    sums[type] += (val - 1);
+    counts[type] += 1;
+  }
+  const scores = {};
+  for (const id of REST_ORDER) {
+    const maxPts = counts[id] * 4;
+    scores[id] = maxPts > 0 ? Math.round((sums[id] / maxPts) * 100) : 0;
+  }
+  return scores;
+}
+
+function escapeXml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+/**
+ * Muji minimalist 7-row equal-segment energy deficit SVG gauge.
+ * Fixed column layout guarantees labels never overlap bars or clip.
+ */
+function buildGaugeSVG(result, content, options = {}) {
+  const interactive = Boolean(options.interactive);
+  const activeId = options.activeId || '';
+  const W = 400;
+  const rowH = 44;
+  const padTop = 6;
+  const H = padTop + result.ordered.length * rowH + 6;
+  const labelW = 114;
+  const pctW = 46;
+  const barX = labelW + 8;
+  const barW = W - barX - pctW - 6;
+  const segCount = 10;
+  const segGap = 3.5;
+  const segW = (barW - segGap * (segCount - 1)) / segCount;
+  const topIds = new Set(result.topTwo.map(x => x.id));
+
+  let rowsMarkup = '';
+  for (let i = 0; i < result.ordered.length; i++) {
+    const item = result.ordered[i];
+    const info = content.types[item.id];
+    const isTop = topIds.has(item.id) && item.score > 0;
+    const isActive = interactive && activeId === item.id;
+    const ry = padTop + i * rowH;
+    const filledFloat = (item.score / 100) * segCount;
+
+    let segs = '';
+    for (let s = 0; s < segCount; s++) {
+      const sx = (barX + s * (segW + segGap)).toFixed(1);
+      const sy = (ry + 15).toFixed(1);
+      const ratio = Math.max(0, Math.min(1, filledFloat - s));
+      segs += `<rect x="${sx}" y="${sy}" width="${segW.toFixed(1)}" height="13" rx="3" fill="var(--surface-soft)"/>`;
+      if (ratio > 0) {
+        const fw = Math.max(4, segW * ratio).toFixed(1);
+        const fillCol = isTop ? 'var(--warm)' : (item.score >= 50 ? 'var(--accent)' : 'var(--sage)');
+        segs += `<rect x="${sx}" y="${sy}" width="${fw}" height="13" rx="3" fill="${fillCol}"/>`;
+      }
+    }
+
+    const dot = isTop
+      ? `<circle cx="10" cy="${ry + 21.5}" r="3.5" fill="var(--warm)"/>`
+      : '';
+    const labelX = isTop ? 19 : 6;
+    const labelWeight = isTop ? '700' : '500';
+    const pctColor = isTop ? 'var(--warm)' : 'var(--ink)';
+    const rowAttrs = interactive
+      ? `class="gauge-row-hit${isActive ? ' is-active' : ''}" data-rest-id="${item.id}" role="button" tabindex="0" aria-label="${escapeXml(info.name + ' ' + item.score + '%')} "`
+      : '';
+
+    rowsMarkup += `<g ${rowAttrs}>` +
+      `<rect class="gauge-row-bg" x="0" y="${ry + 1}" width="${W}" height="${rowH - 2}" rx="8" fill="transparent"/>` +
+      dot +
+      `<text x="${labelX}" y="${ry + 26}" font-size="14.5" font-weight="${labelWeight}" fill="var(--ink)">${escapeXml(info.name)}</text>` +
+      segs +
+      `<text x="${W - 6}" y="${ry + 26}" text-anchor="end" font-size="14.5" font-weight="700" fill="${pctColor}" style="font-variant-numeric:tabular-nums">${item.score}%</text>` +
+      `</g>`;
+  }
+
+  return `<svg class="gauge-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(content.gaugeTitle)}">${rowsMarkup}</svg>`;
+}
+
+function getActiveResult(content) {
+  const scores = state.isDemoResult
+    ? SAMPLE_DEFICITS
+    : (state.lastResultScores || computeScoresFromAnswers());
+  return computeResultFromScores(scores, content);
+}
+
+function renderHome(content) {
+  el('homePill').textContent = content.appSubtitle;
+  el('homeHeadline').textContent = content.homeHeadline;
+  el('homeLead').textContent = content.homeLead;
+  el('startBtn').textContent = content.startBtn;
+
+  const answered = countAnswered();
+  const resumeBtn = el('resumeBtn');
+  if (answered > 0 && answered < QUESTION_MAP.length) {
+    resumeBtn.hidden = false;
+    resumeBtn.textContent = content.resumeBtn.replace('{n}', String(Math.min(state.currentIndex + 1, QUESTION_MAP.length)));
+  } else {
+    resumeBtn.hidden = true;
+  }
+
+  const viewLastBtn = el('viewLastBtn');
+  if (state.lastResultScores) {
+    viewLastBtn.hidden = false;
+    viewLastBtn.textContent = content.viewLastBtn;
+  } else {
+    viewLastBtn.hidden = true;
+  }
+
+  el('previewEyebrow').textContent = content.previewEyebrow;
+  el('previewTitle').textContent = content.previewTitle;
+  el('previewHint').textContent = content.previewHint;
+  el('previewDemoBtn').textContent = content.previewDemoBtn;
+
+  const sampleResult = computeResultFromScores(SAMPLE_DEFICITS, content);
+  el('previewGaugeWrap').innerHTML = buildGaugeSVG(sampleResult, content, { interactive: false });
+}
+
+function renderQuiz(content) {
+  const idx = state.currentIndex;
+  const num = idx + 1;
+  const total = QUESTION_MAP.length;
+  const pct = Math.round((num / total) * 100);
+
+  el('quizEyebrow').textContent = content.quizEyebrow;
+  el('quizProgressNum').textContent = String(num).padStart(2, '0') + ' / ' + total;
+  el('quizMobileProgress').textContent = content.quizProgressLabel.replace('{n}', String(num));
+  el('quizProgressBar').setAttribute('aria-valuenow', String(num));
+  el('quizProgressFill').style.width = pct + '%';
+  el('quizMobileFill').style.width = pct + '%';
+  el('quizSideTitle').textContent = content.quizSideTitle;
+  el('quizSideHint').textContent = content.quizSideHint;
+
+  el('prevBtn').textContent = content.prevBtn;
+  el('mobilePrevBtn').textContent = content.prevBtn;
+  el('quizHomeBtn').textContent = content.backHomeBtn;
+  el('mobileHomeBtn').textContent = content.backHomeBtn;
+  el('prevBtn').disabled = idx === 0;
+  el('mobilePrevBtn').disabled = idx === 0;
+
+  el('quizQuestion').textContent = content.questions[idx];
+
+  const optionsWrap = el('quizOptions');
+  optionsWrap.innerHTML = '';
+  const selectedVal = state.answers[idx];
+
+  for (const opt of content.scaleLabels) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn' + (selectedVal === opt.value ? ' is-selected' : '');
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', selectedVal === opt.value ? 'true' : 'false');
+    btn.dataset.val = String(opt.value);
+    btn.innerHTML =
+      `<span class="opt-key">${opt.value}</span>` +
+      `<span class="opt-text-group">` +
+        `<span class="opt-label">${escapeXml(opt.label)}</span>` +
+        `<span class="opt-note">${escapeXml(opt.note)}</span>` +
+      `</span>`;
+    btn.onclick = () => selectAnswer(opt.value);
+    optionsWrap.append(btn);
+  }
+}
+
+function selectAnswer(value) {
+  if (state.isAdvancing) return;
+  state.isAdvancing = true;
+  state.answers[state.currentIndex] = value;
+  saveState();
+
+  // Visually highlight the chosen option immediately
+  for (const node of el('quizOptions').querySelectorAll('.opt-btn')) {
+    const active = Number(node.dataset.val) === value;
+    node.classList.toggle('is-selected', active);
+    node.setAttribute('aria-checked', active ? 'true' : 'false');
+  }
+
+  const quizMain = document.querySelector('.quiz-main');
+  if (quizMain) quizMain.classList.add('is-transitioning');
+
+  setTimeout(() => {
+    if (quizMain) quizMain.classList.remove('is-transitioning');
+    if (state.currentIndex < QUESTION_MAP.length - 1) {
+      state.currentIndex += 1;
+      saveState();
+      state.isAdvancing = false;
+      renderQuiz(getRestContent(currentLangCode()));
+    } else {
+      state.lastResultScores = computeScoresFromAnswers();
+      state.isDemoResult = false;
+      saveState();
+      const content = getRestContent(currentLangCode());
+      const res = computeResultFromScores(state.lastResultScores, content);
+      state.selectedAtlas = res.topTwo[0].id;
+      state.isAdvancing = false;
+      setView('result');
+    }
+  }, 220);
+}
+
+function renderAtlasDetail(content) {
+  const id = REST_ORDER.includes(state.selectedAtlas) ? state.selectedAtlas : 'sensory';
+  const info = content.types[id];
+  const detail = el('atlasDetail');
+  const iconSvg = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${REST_ICON_PATHS[id]}</svg>`;
+
+  detail.innerHTML =
+    `<div class="atlas-detail-head">` +
+      `<h3 class="atlas-detail-title">${iconSvg}<span>${escapeXml(info.name)}</span><span class="priority-en">${escapeXml(info.en)}</span></h3>` +
+    `</div>` +
+    `<dl class="atlas-dl">` +
+      `<div><dt>${escapeXml(content.atlasDefLabel)}</dt><dd>${escapeXml(info.definition)}</dd></div>` +
+      `<div><dt>${escapeXml(content.atlasSignalLabel)}</dt><dd>${escapeXml(info.signals)}</dd></div>` +
+      `<div><dt>${escapeXml(content.atlasMicroLabel)}</dt><dd>${escapeXml(info.microHabit)}</dd></div>` +
+    `</dl>`;
+
+  for (const chip of el('atlasChips').querySelectorAll('.atlas-chip')) {
+    chip.setAttribute('aria-selected', chip.dataset.restId === id ? 'true' : 'false');
+  }
+
+  for (const row of el('resultGaugeWrap').querySelectorAll('.gauge-row-hit')) {
+    row.classList.toggle('is-active', row.dataset.restId === id);
+  }
+}
+
+function renderResult(content) {
+  const result = getActiveResult(content);
+  if (!REST_ORDER.includes(state.selectedAtlas)) {
+    state.selectedAtlas = result.topTwo[0].id;
+  }
+
+  const demoBanner = el('demoBanner');
+  demoBanner.hidden = !state.isDemoResult;
+  el('demoBannerText').textContent = content.demoBanner;
+  el('startOwnBtn').textContent = content.startOwnBtn;
+
+  el('resultEyebrow').textContent = content.resultEyebrow;
+  el('resultTitle').textContent = content.appTitle;
+  el('overallLabel').textContent = content.overallLabel;
+  const overallNode = el('overallScore');
+  overallNode.textContent = result.overall + '%';
+  overallNode.classList.toggle('is-calm', result.overall < 45);
+  el('resultVerdict').textContent = result.verdict;
+
+  el('gaugeTitle').textContent = content.gaugeTitle;
+  el('gaugeHint').textContent = content.gaugeHint;
+  const gaugeWrap = el('resultGaugeWrap');
+  gaugeWrap.innerHTML = buildGaugeSVG(result, content, { interactive: true, activeId: state.selectedAtlas });
+
+  for (const row of gaugeWrap.querySelectorAll('.gauge-row-hit')) {
+    const activate = () => {
+      state.selectedAtlas = row.dataset.restId;
+      renderAtlasDetail(getRestContent(currentLangCode()));
+    };
+    row.addEventListener('click', activate);
+    row.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        activate();
+      }
+    });
+  }
+
+  el('downloadCardLabel').textContent = content.downloadCardBtn;
+  el('resultShareBtn').textContent = content.shareResultBtn;
+  el('retakeBtn').textContent = content.retakeBtn;
+
+  const isBalanced = result.overall === 0;
+  el('topTwoTitle').textContent = isBalanced ? content.balancedTitle : content.topTwoTitle;
+  const balancedLead = el('balancedLead');
+  balancedLead.hidden = !isBalanced;
+  balancedLead.textContent = content.balancedLead;
+
+  const priorityWrap = el('priorityCards');
+  priorityWrap.innerHTML = '';
+  result.topTwo.forEach((item, idx) => {
+    const info = content.types[item.id];
+    const badge = idx === 0 ? content.priorityBadge1 : content.priorityBadge2;
+    const card = document.createElement('article');
+    card.className = 'priority-item';
+    card.innerHTML =
+      `<div class="priority-item-head">` +
+        `<span class="pill-tag warm">${escapeXml(badge)}</span>` +
+        `<span class="priority-score">${item.score}%</span>` +
+      `</div>` +
+      `<div class="priority-name-row">` +
+        `<h3 class="priority-name">${escapeXml(info.name)}</h3>` +
+        `<span class="priority-en">${escapeXml(info.en)} · ${escapeXml(info.short)}</span>` +
+      `</div>` +
+      `<p class="priority-insight">${escapeXml(info.insight)}</p>` +
+      `<div class="action-label">${escapeXml(content.rechargeHeading)}</div>` +
+      `<ul class="action-list">` +
+        `<li>${escapeXml(info.actions[0])}</li>` +
+        `<li>${escapeXml(info.actions[1])}</li>` +
+      `</ul>`;
+    priorityWrap.append(card);
+  });
+
+  // 7-type Atlas chips
+  el('atlasTitle').textContent = content.atlasTitle;
+  el('atlasSub').textContent = content.atlasSub;
+  const chipsWrap = el('atlasChips');
+  chipsWrap.innerHTML = '';
+  for (const id of REST_ORDER) {
+    const info = content.types[id];
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'atlas-chip';
+    chip.setAttribute('role', 'tab');
+    chip.dataset.restId = id;
+    chip.setAttribute('aria-selected', state.selectedAtlas === id ? 'true' : 'false');
+    chip.textContent = info.name;
+    chip.onclick = () => {
+      state.selectedAtlas = id;
+      renderAtlasDetail(getRestContent(currentLangCode()));
+    };
+    chipsWrap.append(chip);
+  }
+  renderAtlasDetail(content);
+}
+
+function setView(nextView) {
+  state.view = nextView;
+  el('viewHome').hidden = nextView !== 'home';
+  el('viewQuiz').hidden = nextView !== 'quiz';
+  el('viewResult').hidden = nextView !== 'result';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function renderAll() {
+  const code = currentLangCode();
+  const content = getRestContent(code);
+  document.title = content.appTitle + ' · TaiOne';
+  el('brandTitle').textContent = content.appTitle;
+  el('disclaimerNote').textContent = content.disclaimer;
+
+  if (state.view === 'home') renderHome(content);
+  else if (state.view === 'quiz') renderQuiz(content);
+  else if (state.view === 'result') renderResult(content);
+}
+
+function translate() {
+  const code = currentLangCode();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  el('share').setAttribute('aria-label', t.share);
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'rest-deficit', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  renderAll();
+}
+
+async function performShare(customText) {
+  const code = currentLangCode();
+  const t = messages[code];
+  const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+  const title = document.title;
+  const text = customText || title;
+  const summary = url ? `${text} ${url}` : text;
+
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share(url ? { title, text, url } : { title, text });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(summary);
+      showToast(t.shareCopied);
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = summary;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    showToast(ok ? t.shareCopied : t.shareFailed);
+  } catch {
+    showToast(t.shareFailed);
+  }
+}
+
+function buildResultShareText() {
+  const content = getRestContent(currentLangCode());
+  const result = getActiveResult(content);
+  if (result.overall === 0) {
+    return content.shareBalancedTemplate.replace('{overall}', String(result.overall));
+  }
+  const t1 = content.types[result.topTwo[0].id].name;
+  const t2 = content.types[result.topTwo[1].id].name;
+  return content.shareSummaryTemplate
+    .replace('{overall}', String(result.overall))
+    .replace('{t1}', t1)
+    .replace('{s1}', String(result.topTwo[0].score))
+    .replace('{t2}', t2)
+    .replace('{s2}', String(result.topTwo[1].score));
+}
+
+function startFreshQuiz() {
+  state.answers = Array(QUESTION_MAP.length).fill(null);
+  state.currentIndex = 0;
+  state.isAdvancing = false;
+  state.isDemoResult = false;
+  saveState();
+  setView('quiz');
+}
+
+function goPrevQuestion() {
+  if (state.isAdvancing || state.currentIndex <= 0) return;
+  state.currentIndex -= 1;
+  saveState();
+  renderQuiz(getRestContent(currentLangCode()));
+}
+
+function downloadPrescriptionCard() {
+  const content = getRestContent(currentLangCode());
+  const result = getActiveResult(content);
+  try {
+    const canvas = renderPrescriptionCard(result, content);
+    const link = document.createElement('a');
+    link.download = 'rest-deficit-prescription.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast(content.cardDownloaded);
+  } catch {
+    showToast(content.cardFailed);
+  }
+}
+
+// Wire controls
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem(langStorageKey, choice);
+    else localStorage.removeItem(langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => dialog.showModal();
+el('share').onclick = () => performShare(state.view === 'result' ? buildResultShareText() : '');
+el('startBtn').onclick = () => startFreshQuiz();
+el('resumeBtn').onclick = () => setView('quiz');
+el('viewLastBtn').onclick = () => {
+  state.isDemoResult = false;
+  const content = getRestContent(currentLangCode());
+  const res = getActiveResult(content);
+  state.selectedAtlas = res.topTwo[0].id;
+  setView('result');
+};
+el('previewDemoBtn').onclick = () => {
+  state.isDemoResult = true;
+  state.selectedAtlas = 'sensory';
+  setView('result');
+};
+el('prevBtn').onclick = goPrevQuestion;
+el('mobilePrevBtn').onclick = goPrevQuestion;
+el('quizHomeBtn').onclick = () => setView('home');
+el('mobileHomeBtn').onclick = () => setView('home');
+el('startOwnBtn').onclick = () => startFreshQuiz();
+el('retakeBtn').onclick = () => startFreshQuiz();
+el('resultShareBtn').onclick = () => performShare(buildResultShareText());
+el('downloadCardBtn').onclick = downloadPrescriptionCard;
+
+// Keyboard shortcuts during quiz (1-5 to answer, ArrowLeft/Backspace for prev)
+document.addEventListener('keydown', ev => {
+  if (dialog && dialog.open) return;
+  if (state.view !== 'quiz') return;
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.key >= '1' && ev.key <= '5') {
+    ev.preventDefault();
+    selectAnswer(Number(ev.key));
+  } else if (ev.key === 'ArrowLeft' || ev.key === 'Backspace') {
+    if (state.currentIndex > 0) {
+      ev.preventDefault();
+      goPrevQuestion();
+    }
+  }
+});
+
+// Prevent PWA auto-reload while user is actively answering quiz
+globalThis.webAppCanReload = () => state.view !== 'quiz';
+
+// Boot
+loadSavedState();
+translate();
+</script>
+</body>
+</html>
